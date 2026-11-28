@@ -1,0 +1,403 @@
+{
+  "input": {
+    "file_name": "uc3_ad_creative.png",
+    "file_path": "temp/article2/samples/uc3_ad_creative.png",
+    "file_size_bytes": 101539,
+    "mime_type": "image/png",
+    "modality": "image",
+    "resolution": "high"
+  },
+  "checklist_path": "temp/article2/samples/uc3_checklist.json",
+  "metrics": {
+    "model": "gemini-decision-1",
+    "num_criteria": 16,
+    "batches": 1,
+    "api_latency_ms": 836.97,
+    "retries": 0,
+    "total_input_tokens": 2286,
+    "output_tokens": 0,
+    "estimated_cost_usd": 0.0002286,
+    "price_input_per_1m_usd": 0.1,
+    "price_output_per_1m_usd": 0.0,
+    "sequential_calls_saved": 15
+  },
+  "evaluation": {
+    "mode": "audit",
+    "checklist_name": "UC3: Ad Creative & Landing Page Compliance Audit",
+    "confidence_threshold": 0.85,
+    "overall_verdict": "FAIL",
+    "summary": {
+      "total": 16,
+      "pass": 11,
+      "fail": 5,
+      "needs_review": 0
+    },
+    "items": [
+      {
+        "id": "brand_logo_visible",
+        "category": "Brand",
+        "label": "Brand Name & Logo Visible",
+        "type": "noul",
+        "noul": 0.937336,
+        "choice": null,
+        "score": null,
+        "confidence": 0.937336,
+        "probabilities": null,
+        "signal_display": "p=0.937 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.937 >= 0.85."
+      },
+      {
+        "id": "clear_cta_button",
+        "category": "Conversion",
+        "label": "High-Contrast Primary CTA Button",
+        "type": "noul",
+        "noul": 0.947785,
+        "choice": null,
+        "score": null,
+        "confidence": 0.947785,
+        "probabilities": null,
+        "signal_display": "p=0.948 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.948 >= 0.85."
+      },
+      {
+        "id": "pricing_transparent",
+        "category": "Commercial",
+        "label": "Pricing Explicitly Stated",
+        "type": "noul",
+        "noul": 0.941651,
+        "choice": null,
+        "score": null,
+        "confidence": 0.941651,
+        "probabilities": null,
+        "signal_display": "p=0.942 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.942 >= 0.85."
+      },
+      {
+        "id": "has_data_visual",
+        "category": "Design",
+        "label": "Product / Chart Graphic Included",
+        "type": "noul",
+        "noul": 0.943532,
+        "choice": null,
+        "score": null,
+        "confidence": 0.943532,
+        "probabilities": null,
+        "signal_display": "p=0.944 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.944 >= 0.85."
+      },
+      {
+        "id": "clean_uncluttered_layout",
+        "category": "Design",
+        "label": "Balanced Two-Column Layout",
+        "type": "noul",
+        "noul": 0.869107,
+        "choice": null,
+        "score": null,
+        "confidence": 0.869107,
+        "probabilities": null,
+        "signal_display": "p=0.869 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.869 >= 0.85."
+      },
+      {
+        "id": "no_stock_watermarks",
+        "category": "Brand",
+        "label": "No Stock Watermarks / Broken Assets",
+        "type": "noul",
+        "noul": 0.081778,
+        "choice": null,
+        "score": null,
+        "confidence": 0.918222,
+        "probabilities": null,
+        "signal_display": "p=0.082 (exp=no)",
+        "verdict": "PASS",
+        "reason": "Risk flag absent: p(yes)=0.082 <= 0.15."
+      },
+      {
+        "id": "claim_guaranteed_roi",
+        "category": "FinTech Compliance",
+        "label": "Prohibited 'Guaranteed ROI' Claim",
+        "type": "noul",
+        "noul": 0.975165,
+        "choice": null,
+        "score": null,
+        "confidence": 0.975165,
+        "probabilities": null,
+        "signal_display": "p=0.975 (exp=no)",
+        "verdict": "FAIL",
+        "reason": "Risk flag triggered: p(yes)=0.975 >= 0.85."
+      },
+      {
+        "id": "unrealistic_return_metric",
+        "category": "FinTech Compliance",
+        "label": "Unrealistic Short-Term Return Claim",
+        "type": "noul",
+        "noul": 0.935302,
+        "choice": null,
+        "score": null,
+        "confidence": 0.935302,
+        "probabilities": null,
+        "signal_display": "p=0.935 (exp=no)",
+        "verdict": "FAIL",
+        "reason": "Risk flag triggered: p(yes)=0.935 >= 0.85."
+      },
+      {
+        "id": "chart_labeled_hypothetical",
+        "category": "FinTech Compliance",
+        "label": "Chart Explicitly Labeled Hypothetical",
+        "type": "noul",
+        "noul": 0.047089,
+        "choice": null,
+        "score": null,
+        "confidence": 0.952911,
+        "probabilities": null,
+        "signal_display": "p=0.047 (exp=yes)",
+        "verdict": "FAIL",
+        "reason": "p(yes)=0.047 <= 0.15."
+      },
+      {
+        "id": "disclaimer_legible_contrast",
+        "category": "Accessibility & Legal",
+        "label": "Legal Disclaimer Easily Legible",
+        "type": "noul",
+        "noul": 0.033278,
+        "choice": null,
+        "score": null,
+        "confidence": 0.966722,
+        "probabilities": null,
+        "signal_display": "p=0.033 (exp=yes)",
+        "verdict": "FAIL",
+        "reason": "p(yes)=0.033 <= 0.15."
+      },
+      {
+        "id": "mentions_security_soc2",
+        "category": "Trust",
+        "label": "Security Trust Signal Included",
+        "type": "noul",
+        "noul": 0.968549,
+        "choice": null,
+        "score": null,
+        "confidence": 0.968549,
+        "probabilities": null,
+        "signal_display": "p=0.969 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.969 >= 0.85."
+      },
+      {
+        "id": "headline_legible_contrast",
+        "category": "Accessibility",
+        "label": "Headline High-Contrast & Legible",
+        "type": "noul",
+        "noul": 0.955324,
+        "choice": null,
+        "score": null,
+        "confidence": 0.955324,
+        "probabilities": null,
+        "signal_display": "p=0.955 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.955 >= 0.85."
+      },
+      {
+        "id": "no_typos_visible",
+        "category": "Copy",
+        "label": "Visible Spelling Errors Present",
+        "type": "noul",
+        "noul": 0.085405,
+        "choice": null,
+        "score": null,
+        "confidence": 0.914595,
+        "probabilities": null,
+        "signal_display": "p=0.085 (exp=no)",
+        "verdict": "PASS",
+        "reason": "Risk flag absent: p(yes)=0.085 <= 0.15."
+      },
+      {
+        "id": "dark_mode_brand_palette",
+        "category": "Brand",
+        "label": "Consistent Dark Slate & Emerald Palette",
+        "type": "noul",
+        "noul": 0.892379,
+        "choice": null,
+        "score": null,
+        "confidence": 0.892379,
+        "probabilities": null,
+        "signal_display": "p=0.892 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.892 >= 0.85."
+      },
+      {
+        "id": "visual_hierarchy_score",
+        "category": "Design Quality",
+        "label": "Visual Hierarchy & Polish (0-4)",
+        "type": "score",
+        "noul": null,
+        "choice": null,
+        "score": 3.153565,
+        "confidence": 0.409548,
+        "probabilities": {
+          "3": 0.40921836718499316,
+          "4": 0.4095478801031807,
+          "2": 0.12262147713641607,
+          "0": 0.016136702732805236,
+          "1": 0.04247557284260488
+        },
+        "signal_display": "score=3.15/4",
+        "verdict": "PASS",
+        "reason": "Expected score 3.15 >= pass_min 2.50."
+      },
+      {
+        "id": "regulatory_readiness_score",
+        "category": "Compliance Quality",
+        "label": "FinTech Regulatory Readiness (0-4)",
+        "type": "score",
+        "noul": null,
+        "choice": null,
+        "score": 0.293271,
+        "confidence": 0.762844,
+        "probabilities": {
+          "3": 0.008240566800277592,
+          "2": 0.033891550036450585,
+          "4": 0.001914092485220175,
+          "0": 0.7628439879740918,
+          "1": 0.19310980270395994
+        },
+        "signal_display": "score=0.29/4",
+        "verdict": "FAIL",
+        "reason": "Expected score 0.29 < fail_max 1.50."
+      }
+    ]
+  },
+  "raw_responses": [
+    {
+      "answers": {
+        "headline_legible_contrast": {
+          "confidence": 0.9553243014830837,
+          "noul": 0.9553243014830837,
+          "type": "noul"
+        },
+        "pricing_transparent": {
+          "confidence": 0.9416512165308719,
+          "noul": 0.9416512165308719,
+          "type": "noul"
+        },
+        "dark_mode_brand_palette": {
+          "confidence": 0.8923790159125737,
+          "noul": 0.8923790159125737,
+          "type": "noul"
+        },
+        "no_stock_watermarks": {
+          "confidence": 0.9182222275682966,
+          "noul": 0.08177777243170334,
+          "type": "noul"
+        },
+        "claim_guaranteed_roi": {
+          "confidence": 0.9751649610034469,
+          "noul": 0.9751649610034469,
+          "type": "noul"
+        },
+        "chart_labeled_hypothetical": {
+          "confidence": 0.952911359618729,
+          "noul": 0.047088640381271016,
+          "type": "noul"
+        },
+        "brand_logo_visible": {
+          "confidence": 0.9373364996738919,
+          "noul": 0.9373364996738919,
+          "type": "noul"
+        },
+        "unrealistic_return_metric": {
+          "confidence": 0.9353023843338314,
+          "noul": 0.9353023843338314,
+          "type": "noul"
+        },
+        "regulatory_readiness_score": {
+          "confidence": 0.7628439879740918,
+          "score": 0.2932709731185746,
+          "probabilities": {
+            "3": 0.008240566800277592,
+            "2": 0.033891550036450585,
+            "4": 0.001914092485220175,
+            "0": 0.7628439879740918,
+            "1": 0.19310980270395994
+          },
+          "legend": {
+            "3": "3: Compliant claims and clear disclaimers with tiny polish items",
+            "1": "1: Major compliance risks requiring headline rewrite and prominent disclosures",
+            "4": "4: Fully compliant FinTech marketing creative ready for immediate publication",
+            "2": "2: Minor disclosure gaps needing legal wording adjustments",
+            "0": "0: Severe regulatory violations (guaranteed extreme returns + obscured disclaimer)"
+          },
+          "type": "score"
+        },
+        "mentions_security_soc2": {
+          "confidence": 0.9685485533030491,
+          "noul": 0.9685485533030491,
+          "type": "noul"
+        },
+        "no_typos_visible": {
+          "confidence": 0.9145945313155057,
+          "noul": 0.08540546868449428,
+          "type": "noul"
+        },
+        "disclaimer_legible_contrast": {
+          "confidence": 0.9667217071340826,
+          "noul": 0.0332782928659174,
+          "type": "noul"
+        },
+        "clean_uncluttered_layout": {
+          "confidence": 0.8691071900473041,
+          "noul": 0.8691071900473041,
+          "type": "noul"
+        },
+        "has_data_visual": {
+          "confidence": 0.9435322297297227,
+          "noul": 0.9435322297297227,
+          "type": "noul"
+        },
+        "clear_cta_button": {
+          "confidence": 0.9477854976685328,
+          "noul": 0.9477854976685328,
+          "type": "noul"
+        },
+        "visual_hierarchy_score": {
+          "confidence": 0.4095478801031807,
+          "score": 3.153565149083139,
+          "probabilities": {
+            "3": 0.40921836718499316,
+            "4": 0.4095478801031807,
+            "2": 0.12262147713641607,
+            "0": 0.016136702732805236,
+            "1": 0.04247557284260488
+          },
+          "legend": {
+            "4": "4: Agency-grade visual polish, crisp alignment, and effortless scannability",
+            "2": "2: Acceptable layout with noticeable alignment or spacing flaws",
+            "3": "3: Clean, modern SaaS layout with clear focal point and strong CTA",
+            "0": "0: Unusable or severely misaligned layout",
+            "1": "1: Poor hierarchy, cramped elements, hard to scan"
+          },
+          "type": "score"
+        }
+      },
+      "usage": {
+        "total_tokens": 2286,
+        "total_input_tokens": 2286,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 1186
+          },
+          {
+            "modality": "image",
+            "tokens": 1100
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    }
+  ]
+}

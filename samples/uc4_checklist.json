@@ -1,0 +1,162 @@
+{
+  "name": "UC4: Cybersecurity Case Study Weighted Rubric Grading",
+  "description": "Mode B deterministic weighted rubric combining mandatory structural items, 0-4 qualitative scores, and penalty flags.",
+  "mode": "weighted_scoring",
+  "confidence_threshold": 0.85,
+  "cutoff_score": 75.0,
+  "borderline_margin": 3.0,
+  "max_low_conf_for_auto": 2,
+  "input_preamble": "Evaluate this graduate cybersecurity architecture case-study essay strictly against each grading rubric item.",
+  "criteria": [
+    {
+      "id": "has_exec_summary",
+      "category": "Mandatory Elements",
+      "label": "Executive Summary Present (+5)",
+      "type": "noul",
+      "expected": "yes",
+      "weight": 5.0,
+      "instructions": "Does the essay include a clear Executive Summary stating the scope and goal of the migration?"
+    },
+    {
+      "id": "references_nist_800_207",
+      "category": "Mandatory Elements",
+      "label": "Cites NIST SP 800-207 (+5)",
+      "type": "noul",
+      "expected": "yes",
+      "weight": 5.0,
+      "instructions": "Does the essay explicitly align its Zero-Trust design with NIST SP 800-207?"
+    },
+    {
+      "id": "addresses_hipaa",
+      "category": "Mandatory Elements",
+      "label": "Maps to HIPAA Safeguards (+5)",
+      "type": "noul",
+      "expected": "yes",
+      "weight": 5.0,
+      "instructions": "Does the essay explicitly address HIPAA Security Rule compliance and clinical 'break-glass' access?"
+    },
+    {
+      "id": "has_phased_roadmap",
+      "category": "Mandatory Elements",
+      "label": "Phased Rollout Timeline (+5)",
+      "type": "noul",
+      "expected": "yes",
+      "weight": 5.0,
+      "instructions": "Does the essay provide a concrete multi-phase implementation roadmap with milestone timeframes?"
+    },
+    {
+      "id": "addresses_legacy_iomt",
+      "category": "Mandatory Elements",
+      "label": "Handles Legacy IoMT Devices (+5)",
+      "type": "noul",
+      "expected": "yes",
+      "weight": 5.0,
+      "instructions": "Does the essay explain how agentless legacy medical/IoMT devices are secured within Zero-Trust?"
+    },
+    {
+      "id": "has_3yr_tco_budget",
+      "category": "Mandatory Elements",
+      "label": "Detailed 3-Year TCO Budget Table (+5)",
+      "type": "noul",
+      "expected": "yes",
+      "weight": 5.0,
+      "instructions": "Does the essay include a quantified 3-year Total Cost of Ownership (TCO) line-item budget table with dollar figures?"
+    },
+    {
+      "id": "threat_modeling_score",
+      "category": "Rubric Dimensions",
+      "label": "Threat Modeling Depth (0-4, max 15)",
+      "type": "score",
+      "weight": 15.0,
+      "max_scale": 4,
+      "instructions": "Rate the depth and healthcare realism of the threat model (lateral movement, ransomware vectors, blast radius).",
+      "criteria": [
+        "0: No threat model presented",
+        "1: Generic security buzzwords without healthcare context",
+        "2: Identifies basic threats but lacks concrete attack paths",
+        "3: Clear healthcare threat model referencing specific lateral-movement vectors",
+        "4: Rigorous MITRE ATT&CK-grounded threat analysis directly linked to controls"
+      ]
+    },
+    {
+      "id": "architecture_rigor_score",
+      "category": "Rubric Dimensions",
+      "label": "Zero-Trust Architecture Rigor (0-4, max 20)",
+      "type": "score",
+      "weight": 20.0,
+      "max_scale": 4,
+      "instructions": "Rate the technical rigor of the target Zero-Trust architecture (identity, device posture, micro-segmentation, logging).",
+      "criteria": [
+        "0: No architectural design provided",
+        "1: Superficial or technically flawed architecture",
+        "2: Covers 1-2 pillars (e.g., MFA only) but misses segmentation/telemetry",
+        "3: Solid multi-pillar ZTA covering identity, devices, micro-segmentation, and SIEM",
+        "4: Comprehensive, production-grade NIST 800-207 architecture with clear PE/PA/PEP design"
+      ]
+    },
+    {
+      "id": "operational_feasibility_score",
+      "category": "Rubric Dimensions",
+      "label": "Clinical Operational Feasibility (0-4, max 20)",
+      "type": "score",
+      "weight": 20.0,
+      "max_scale": 4,
+      "instructions": "Rate how realistically the rollout balances security controls against clinical workflow and patient safety.",
+      "criteria": [
+        "0: Ignores clinical operations entirely",
+        "1: Unrealistic big-bang migration that would disrupt patient care",
+        "2: Mentions phased rollout but overlooks clinician friction or emergency access",
+        "3: Practical phased plan addressing clinician workflow and emergency access",
+        "4: Exceptional operational pragmatism with phased milestones, break-glass, and legacy mitigations"
+      ]
+    },
+    {
+      "id": "writing_coherence_score",
+      "category": "Rubric Dimensions",
+      "label": "Clarity & Executive Communication (0-4, max 15)",
+      "type": "score",
+      "weight": 15.0,
+      "max_scale": 4,
+      "instructions": "Rate the clarity, organization, and executive readability of the case study.",
+      "criteria": [
+        "0: Disorganized and unreadable",
+        "1: Frequent clarity issues and poor section structure",
+        "2: Understandable but verbose or loosely structured",
+        "3: Well-organized, concise, and clear technical writing",
+        "4: Crisp, executive-ready prose with logical flow and precision"
+      ]
+    },
+    {
+      "id": "penalty_off_topic",
+      "category": "Penalty Flags",
+      "label": "Penalty: Off-Topic Submission (-15)",
+      "type": "noul",
+      "weight": -15.0,
+      "instructions": "Is the submission off-topic (i.e., NOT about Zero-Trust cybersecurity migration in healthcare)?"
+    },
+    {
+      "id": "penalty_factual_blunder",
+      "category": "Penalty Flags",
+      "label": "Penalty: Severe Technical Error (-10)",
+      "type": "noul",
+      "weight": -10.0,
+      "instructions": "Does the essay contain a severe technical contradiction or dangerous security recommendation (e.g., recommending disabling encryption or using shared passwords)?"
+    },
+    {
+      "id": "penalty_placeholder_text",
+      "category": "Penalty Flags",
+      "label": "Penalty: Unfinished Placeholder Text (-10)",
+      "type": "noul",
+      "weight": -10.0,
+      "instructions": "Does the essay contain unfinished draft placeholders such as 'Lorem ipsum', '[INSERT SECTION]', or 'TODO'?"
+    },
+    {
+      "id": "penalty_missing_conclusion",
+      "category": "Penalty Flags",
+      "label": "Penalty: Missing Conclusion (-10)",
+      "type": "noul",
+      "weight": -10.0,
+      "instructions": "Does the essay end abruptly without a concluding synthesis section?"
+    }
+  ]
+}

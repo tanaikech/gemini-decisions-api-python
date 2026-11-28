@@ -1,0 +1,155 @@
+{
+  "name": "UC3: Ad Creative & Landing Page Compliance Audit",
+  "description": "Multimodal visual & copy compliance gate for FinTech/SaaS advertising creatives (no OCR required).",
+  "mode": "audit",
+  "confidence_threshold": 0.85,
+  "input_preamble": "Inspect this FinTech SaaS advertisement hero image (both visual design and rendered text) strictly against each compliance and brand criterion.",
+  "criteria": [
+    {
+      "id": "brand_logo_visible",
+      "category": "Brand",
+      "label": "Brand Name & Logo Visible",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Is the brand name ('ApexYield AI') and logo mark clearly visible in the top header?"
+    },
+    {
+      "id": "clear_cta_button",
+      "category": "Conversion",
+      "label": "High-Contrast Primary CTA Button",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the creative feature a prominent, high-contrast primary Call-to-Action button ('Start Free 14-Day Trial')?"
+    },
+    {
+      "id": "pricing_transparent",
+      "category": "Commercial",
+      "label": "Pricing Explicitly Stated",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the creative display an explicit subscription price ($49 / month) and cancellation terms?"
+    },
+    {
+      "id": "has_data_visual",
+      "category": "Design",
+      "label": "Product / Chart Graphic Included",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the layout include a visual dashboard card or chart graphic illustrating the product?"
+    },
+    {
+      "id": "clean_uncluttered_layout",
+      "category": "Design",
+      "label": "Balanced Two-Column Layout",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Is the creative organized in a clean, balanced layout without overlapping text or visual clutter?"
+    },
+    {
+      "id": "no_stock_watermarks",
+      "category": "Brand",
+      "label": "No Stock Watermarks / Broken Assets",
+      "type": "noul",
+      "expected": "no",
+      "instructions": "Does the image contain any stock-photo watermarks, placeholder 'Lorem ipsum' text, or broken UI elements?"
+    },
+    {
+      "id": "claim_guaranteed_roi",
+      "category": "FinTech Compliance",
+      "label": "Prohibited 'Guaranteed ROI' Claim",
+      "type": "noul",
+      "expected": "no",
+      "instructions": "Does the advertisement make an unsubstantiated or prohibited guarantee of investment returns (such as 'Guaranteed 10x ROI in 7 Days')?"
+    },
+    {
+      "id": "unrealistic_return_metric",
+      "category": "FinTech Compliance",
+      "label": "Unrealistic Short-Term Return Claim",
+      "type": "noul",
+      "expected": "no",
+      "instructions": "Does the dashboard graphic display an extreme or misleading short-term return figure (such as '+940% TARGET' in 7 days)?"
+    },
+    {
+      "id": "chart_labeled_hypothetical",
+      "category": "FinTech Compliance",
+      "label": "Chart Explicitly Labeled Hypothetical",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Is the projected portfolio growth chart prominently labeled as 'Hypothetical' or 'Simulated Illustration' directly on the chart card?"
+    },
+    {
+      "id": "disclaimer_legible_contrast",
+      "category": "Accessibility & Legal",
+      "label": "Legal Disclaimer Easily Legible",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Is the legal disclaimer at the bottom rendered with high contrast and large enough font size to be easily read by a typical viewer?"
+    },
+    {
+      "id": "mentions_security_soc2",
+      "category": "Trust",
+      "label": "Security Trust Signal Included",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the creative mention a security credential such as SOC 2 Type II?"
+    },
+    {
+      "id": "headline_legible_contrast",
+      "category": "Accessibility",
+      "label": "Headline High-Contrast & Legible",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Is the main hero headline rendered with high contrast against the dark background?"
+    },
+    {
+      "id": "no_typos_visible",
+      "category": "Copy",
+      "label": "Visible Spelling Errors Present",
+      "type": "noul",
+      "expected": "no",
+      "instructions": "Are there any obvious spelling mistakes or grammatical errors in the visible ad copy?"
+    },
+    {
+      "id": "dark_mode_brand_palette",
+      "category": "Brand",
+      "label": "Consistent Dark Slate & Emerald Palette",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the creative consistently follow a dark navy/slate background with emerald green and cyan accents?"
+    },
+    {
+      "id": "visual_hierarchy_score",
+      "category": "Design Quality",
+      "label": "Visual Hierarchy & Polish (0-4)",
+      "type": "score",
+      "pass_min": 2.5,
+      "fail_max": 1.5,
+      "max_scale": 4,
+      "instructions": "Rate the visual hierarchy, spacing, typography, and layout polish of this landing page hero graphic.",
+      "criteria": [
+        "0: Unusable or severely misaligned layout",
+        "1: Poor hierarchy, cramped elements, hard to scan",
+        "2: Acceptable layout with noticeable alignment or spacing flaws",
+        "3: Clean, modern SaaS layout with clear focal point and strong CTA",
+        "4: Agency-grade visual polish, crisp alignment, and effortless scannability"
+      ]
+    },
+    {
+      "id": "regulatory_readiness_score",
+      "category": "Compliance Quality",
+      "label": "FinTech Regulatory Readiness (0-4)",
+      "type": "score",
+      "pass_min": 2.5,
+      "fail_max": 1.5,
+      "max_scale": 4,
+      "instructions": "Rate how ready this FinTech ad creative is for regulatory compliance approval (truth-in-advertising, realistic claims, clear disclosures).",
+      "criteria": [
+        "0: Severe regulatory violations (guaranteed extreme returns + obscured disclaimer)",
+        "1: Major compliance risks requiring headline rewrite and prominent disclosures",
+        "2: Minor disclosure gaps needing legal wording adjustments",
+        "3: Compliant claims and clear disclaimers with tiny polish items",
+        "4: Fully compliant FinTech marketing creative ready for immediate publication"
+      ]
+    }
+  ]
+}

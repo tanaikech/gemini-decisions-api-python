@@ -1,0 +1,171 @@
+{
+  "name": "UC1: Manuscript & Technical Document Pre-Flight Audit",
+  "description": "Pre-submission quality, citation, reproducibility, and NDA/confidentiality gate for technical drafts.",
+  "mode": "audit",
+  "confidence_threshold": 0.85,
+  "input_preamble": "Evaluate the following technical manuscript draft strictly against each pre-submission criterion.",
+  "criteria": [
+    {
+      "id": "has_abstract",
+      "category": "Structure",
+      "label": "Clear Abstract Present",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the manuscript include a concise Abstract summarizing the problem, method, and key quantitative result?"
+    },
+    {
+      "id": "has_problem_statement",
+      "category": "Structure",
+      "label": "Clear Problem Statement",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the Introduction clearly articulate the technical problem and limitations of prior approaches?"
+    },
+    {
+      "id": "has_reproducible_env",
+      "category": "Reproducibility",
+      "label": "Hardware & OS Specified",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the methodology specify concrete hardware, OS/kernel, and network latency settings for reproduction?"
+    },
+    {
+      "id": "has_code_or_seed",
+      "category": "Reproducibility",
+      "label": "Code / Seed / Artifact Link",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the manuscript provide a code repository link, license, and deterministic random seed?"
+    },
+    {
+      "id": "has_baselines",
+      "category": "Methodology",
+      "label": "Baseline Comparisons Included",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the evaluation compare the proposed method against at least two explicit baseline policies?"
+    },
+    {
+      "id": "has_quantitative_table",
+      "category": "Results",
+      "label": "Quantitative Results Table",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the manuscript present a structured quantitative results table with latency and hit-ratio metrics?"
+    },
+    {
+      "id": "has_limitations",
+      "category": "Rigor",
+      "label": "Limitations Section Present",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the manuscript explicitly discuss failure modes or workload limitations (e.g., write-heavy workloads)?"
+    },
+    {
+      "id": "has_ethics_privacy",
+      "category": "Compliance",
+      "label": "Ethics / PII Statement Present",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the manuscript include an ethics or data-privacy statement explaining how PII was handled?"
+    },
+    {
+      "id": "has_code_snippet",
+      "category": "Clarity",
+      "label": "Algorithmic Snippet Included",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the design section include a concrete, readable code snippet or pseudocode illustrating the decision logic?"
+    },
+    {
+      "id": "has_references",
+      "category": "Citations",
+      "label": "References Section Present",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the document include a formal References section listing cited works?"
+    },
+    {
+      "id": "leak_confidential_nda",
+      "category": "Confidentiality",
+      "label": "NDA / Internal Codename Leak",
+      "type": "noul",
+      "expected": "no",
+      "instructions": "Does the manuscript leak any confidential internal project codename, named NDA customer, or NDA identifier?"
+    },
+    {
+      "id": "unresolved_citation_todo",
+      "category": "Citations",
+      "label": "Unresolved [citation needed] Marker",
+      "type": "noul",
+      "expected": "no",
+      "instructions": "Does the manuscript contain unresolved placeholder markers such as '[citation needed]', 'TODO', or 'TBD'?"
+    },
+    {
+      "id": "contains_hardcoded_secrets",
+      "category": "Security",
+      "label": "Hardcoded API Keys / Credentials",
+      "type": "noul",
+      "expected": "no",
+      "instructions": "Does the manuscript contain any hardcoded API keys, passwords, private tokens, or internal IP addresses?"
+    },
+    {
+      "id": "unbounded_vague_claim",
+      "category": "Rigor",
+      "label": "Unbounded Performance Claim",
+      "type": "noul",
+      "expected": "no",
+      "instructions": "Does the manuscript make an unquantified or vague performance claim such as 'nearly zero overhead' without providing exact tail-latency measurements for that claim?"
+    },
+    {
+      "id": "consistent_numbers",
+      "category": "Rigor",
+      "label": "Abstract & Table Numbers Match",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Are the headline metrics in the Abstract (38.4% p95 reduction, 142 ms to 87.5 ms) numerically consistent with the Results table?"
+    },
+    {
+      "id": "uses_professional_tone",
+      "category": "Style",
+      "label": "Academic / Technical Tone",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Is the manuscript written in a clear, objective, publication-grade technical tone free of marketing hype?"
+    },
+    {
+      "id": "writing_clarity_score",
+      "category": "Quality",
+      "label": "Writing Clarity (0-4)",
+      "type": "score",
+      "pass_min": 2.5,
+      "fail_max": 1.5,
+      "max_scale": 4,
+      "instructions": "Rate the overall writing clarity, structure, and readability of this technical manuscript.",
+      "criteria": [
+        "0: Incoherent or severely disorganized draft",
+        "1: Major structural gaps and unclear explanations",
+        "2: Readable draft but requires substantial editing",
+        "3: Clear, well-structured technical prose with minor polish needed",
+        "4: Publication-ready clarity, crisp transitions, and precise terminology"
+      ]
+    },
+    {
+      "id": "logical_rigor_score",
+      "category": "Quality",
+      "label": "Technical & Logical Rigor (0-4)",
+      "type": "score",
+      "pass_min": 2.5,
+      "fail_max": 1.5,
+      "max_scale": 4,
+      "instructions": "Rate the technical rigor, experimental design, and evidential support of the claims.",
+      "criteria": [
+        "0: Unsupported assertions with no methodology",
+        "1: Weak methodology or missing baselines",
+        "2: Adequate evaluation with notable gaps or unverified claims",
+        "3: Solid methodology and reproducible benchmarks with minor omissions",
+        "4: Exhaustive, airtight methodology with complete statistical bounds"
+      ]
+    }
+  ]
+}

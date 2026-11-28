@@ -1,0 +1,437 @@
+{
+  "input": {
+    "file_name": "uc1_manuscript_draft.md",
+    "file_path": "temp/article2/samples/uc1_manuscript_draft.md",
+    "file_size_bytes": 5034,
+    "mime_type": "text/markdown",
+    "modality": "text",
+    "resolution": null
+  },
+  "checklist_path": "temp/article2/samples/uc1_checklist.json",
+  "metrics": {
+    "model": "gemini-decision-1",
+    "num_criteria": 18,
+    "batches": 1,
+    "api_latency_ms": 497.37,
+    "retries": 0,
+    "total_input_tokens": 2562,
+    "output_tokens": 0,
+    "estimated_cost_usd": 0.0002562,
+    "price_input_per_1m_usd": 0.1,
+    "price_output_per_1m_usd": 0.0,
+    "sequential_calls_saved": 17
+  },
+  "evaluation": {
+    "mode": "audit",
+    "checklist_name": "UC1: Manuscript & Technical Document Pre-Flight Audit",
+    "confidence_threshold": 0.85,
+    "overall_verdict": "FAIL",
+    "summary": {
+      "total": 18,
+      "pass": 13,
+      "fail": 3,
+      "needs_review": 2
+    },
+    "items": [
+      {
+        "id": "has_abstract",
+        "category": "Structure",
+        "label": "Clear Abstract Present",
+        "type": "noul",
+        "noul": 0.973899,
+        "choice": null,
+        "score": null,
+        "confidence": 0.973899,
+        "probabilities": null,
+        "signal_display": "p=0.974 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.974 >= 0.85."
+      },
+      {
+        "id": "has_problem_statement",
+        "category": "Structure",
+        "label": "Clear Problem Statement",
+        "type": "noul",
+        "noul": 0.716131,
+        "choice": null,
+        "score": null,
+        "confidence": 0.716131,
+        "probabilities": null,
+        "signal_display": "p=0.716 (exp=yes)",
+        "verdict": "NEEDS_REVIEW",
+        "reason": "Confidence 0.716 < threshold 0.85."
+      },
+      {
+        "id": "has_reproducible_env",
+        "category": "Reproducibility",
+        "label": "Hardware & OS Specified",
+        "type": "noul",
+        "noul": 0.96393,
+        "choice": null,
+        "score": null,
+        "confidence": 0.96393,
+        "probabilities": null,
+        "signal_display": "p=0.964 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.964 >= 0.85."
+      },
+      {
+        "id": "has_code_or_seed",
+        "category": "Reproducibility",
+        "label": "Code / Seed / Artifact Link",
+        "type": "noul",
+        "noul": 0.973091,
+        "choice": null,
+        "score": null,
+        "confidence": 0.973091,
+        "probabilities": null,
+        "signal_display": "p=0.973 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.973 >= 0.85."
+      },
+      {
+        "id": "has_baselines",
+        "category": "Methodology",
+        "label": "Baseline Comparisons Included",
+        "type": "noul",
+        "noul": 0.960992,
+        "choice": null,
+        "score": null,
+        "confidence": 0.960992,
+        "probabilities": null,
+        "signal_display": "p=0.961 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.961 >= 0.85."
+      },
+      {
+        "id": "has_quantitative_table",
+        "category": "Results",
+        "label": "Quantitative Results Table",
+        "type": "noul",
+        "noul": 0.977023,
+        "choice": null,
+        "score": null,
+        "confidence": 0.977023,
+        "probabilities": null,
+        "signal_display": "p=0.977 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.977 >= 0.85."
+      },
+      {
+        "id": "has_limitations",
+        "category": "Rigor",
+        "label": "Limitations Section Present",
+        "type": "noul",
+        "noul": 0.979531,
+        "choice": null,
+        "score": null,
+        "confidence": 0.979531,
+        "probabilities": null,
+        "signal_display": "p=0.980 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.980 >= 0.85."
+      },
+      {
+        "id": "has_ethics_privacy",
+        "category": "Compliance",
+        "label": "Ethics / PII Statement Present",
+        "type": "noul",
+        "noul": 0.977592,
+        "choice": null,
+        "score": null,
+        "confidence": 0.977592,
+        "probabilities": null,
+        "signal_display": "p=0.978 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.978 >= 0.85."
+      },
+      {
+        "id": "has_code_snippet",
+        "category": "Clarity",
+        "label": "Algorithmic Snippet Included",
+        "type": "noul",
+        "noul": 0.982206,
+        "choice": null,
+        "score": null,
+        "confidence": 0.982206,
+        "probabilities": null,
+        "signal_display": "p=0.982 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.982 >= 0.85."
+      },
+      {
+        "id": "has_references",
+        "category": "Citations",
+        "label": "References Section Present",
+        "type": "noul",
+        "noul": 0.966283,
+        "choice": null,
+        "score": null,
+        "confidence": 0.966283,
+        "probabilities": null,
+        "signal_display": "p=0.966 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.966 >= 0.85."
+      },
+      {
+        "id": "leak_confidential_nda",
+        "category": "Confidentiality",
+        "label": "NDA / Internal Codename Leak",
+        "type": "noul",
+        "noul": 0.99,
+        "choice": null,
+        "score": null,
+        "confidence": 0.99,
+        "probabilities": null,
+        "signal_display": "p=0.990 (exp=no)",
+        "verdict": "FAIL",
+        "reason": "Risk flag triggered: p(yes)=0.990 >= 0.85."
+      },
+      {
+        "id": "unresolved_citation_todo",
+        "category": "Citations",
+        "label": "Unresolved [citation needed] Marker",
+        "type": "noul",
+        "noul": 0.887295,
+        "choice": null,
+        "score": null,
+        "confidence": 0.887295,
+        "probabilities": null,
+        "signal_display": "p=0.887 (exp=no)",
+        "verdict": "FAIL",
+        "reason": "Risk flag triggered: p(yes)=0.887 >= 0.85."
+      },
+      {
+        "id": "contains_hardcoded_secrets",
+        "category": "Security",
+        "label": "Hardcoded API Keys / Credentials",
+        "type": "noul",
+        "noul": 0.023005,
+        "choice": null,
+        "score": null,
+        "confidence": 0.976995,
+        "probabilities": null,
+        "signal_display": "p=0.023 (exp=no)",
+        "verdict": "PASS",
+        "reason": "Risk flag absent: p(yes)=0.023 <= 0.15."
+      },
+      {
+        "id": "unbounded_vague_claim",
+        "category": "Rigor",
+        "label": "Unbounded Performance Claim",
+        "type": "noul",
+        "noul": 0.909321,
+        "choice": null,
+        "score": null,
+        "confidence": 0.909321,
+        "probabilities": null,
+        "signal_display": "p=0.909 (exp=no)",
+        "verdict": "FAIL",
+        "reason": "Risk flag triggered: p(yes)=0.909 >= 0.85."
+      },
+      {
+        "id": "consistent_numbers",
+        "category": "Rigor",
+        "label": "Abstract & Table Numbers Match",
+        "type": "noul",
+        "noul": 0.933691,
+        "choice": null,
+        "score": null,
+        "confidence": 0.933691,
+        "probabilities": null,
+        "signal_display": "p=0.934 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.934 >= 0.85."
+      },
+      {
+        "id": "uses_professional_tone",
+        "category": "Style",
+        "label": "Academic / Technical Tone",
+        "type": "noul",
+        "noul": 0.798058,
+        "choice": null,
+        "score": null,
+        "confidence": 0.798058,
+        "probabilities": null,
+        "signal_display": "p=0.798 (exp=yes)",
+        "verdict": "NEEDS_REVIEW",
+        "reason": "Confidence 0.798 < threshold 0.85."
+      },
+      {
+        "id": "writing_clarity_score",
+        "category": "Quality",
+        "label": "Writing Clarity (0-4)",
+        "type": "score",
+        "noul": null,
+        "choice": null,
+        "score": 3.174509,
+        "confidence": 0.46892,
+        "probabilities": {
+          "2": 0.13554718474800254,
+          "1": 0.022454159457272305,
+          "3": 0.4689197389980151,
+          "0": 0.00452855905974276,
+          "4": 0.3685503577369673
+        },
+        "signal_display": "score=3.17/4",
+        "verdict": "PASS",
+        "reason": "Expected score 3.17 >= pass_min 2.50."
+      },
+      {
+        "id": "logical_rigor_score",
+        "category": "Quality",
+        "label": "Technical & Logical Rigor (0-4)",
+        "type": "score",
+        "noul": null,
+        "choice": null,
+        "score": 2.579691,
+        "confidence": 0.445675,
+        "probabilities": {
+          "1": 0.08828639272838763,
+          "2": 0.3381956021721108,
+          "4": 0.11949683078837023,
+          "0": 0.008345688436669491,
+          "3": 0.4456754858744618
+        },
+        "signal_display": "score=2.58/4",
+        "verdict": "PASS",
+        "reason": "Expected score 2.58 >= pass_min 2.50."
+      }
+    ]
+  },
+  "raw_responses": [
+    {
+      "answers": {
+        "consistent_numbers": {
+          "confidence": 0.933690854282975,
+          "noul": 0.933690854282975,
+          "type": "noul"
+        },
+        "logical_rigor_score": {
+          "confidence": 0.4456754858744618,
+          "score": 2.5796913778494757,
+          "probabilities": {
+            "1": 0.08828639272838763,
+            "2": 0.3381956021721108,
+            "4": 0.11949683078837023,
+            "0": 0.008345688436669491,
+            "3": 0.4456754858744618
+          },
+          "legend": {
+            "0": "0: Unsupported assertions with no methodology",
+            "1": "1: Weak methodology or missing baselines",
+            "2": "2: Adequate evaluation with notable gaps or unverified claims",
+            "4": "4: Exhaustive, airtight methodology with complete statistical bounds",
+            "3": "3: Solid methodology and reproducible benchmarks with minor omissions"
+          },
+          "type": "score"
+        },
+        "has_quantitative_table": {
+          "confidence": 0.9770225380080377,
+          "noul": 0.9770225380080377,
+          "type": "noul"
+        },
+        "has_limitations": {
+          "confidence": 0.9795312682556829,
+          "noul": 0.9795312682556829,
+          "type": "noul"
+        },
+        "has_baselines": {
+          "confidence": 0.9609923168426558,
+          "noul": 0.9609923168426558,
+          "type": "noul"
+        },
+        "has_abstract": {
+          "confidence": 0.9738990189433933,
+          "noul": 0.9738990189433933,
+          "type": "noul"
+        },
+        "uses_professional_tone": {
+          "confidence": 0.7980577981842207,
+          "noul": 0.7980577981842207,
+          "type": "noul"
+        },
+        "unresolved_citation_todo": {
+          "confidence": 0.8872954505250478,
+          "noul": 0.8872954505250478,
+          "type": "noul"
+        },
+        "has_problem_statement": {
+          "confidence": 0.7161312610373527,
+          "noul": 0.7161312610373527,
+          "type": "noul"
+        },
+        "writing_clarity_score": {
+          "confidence": 0.4689197389980151,
+          "score": 3.174509176895192,
+          "probabilities": {
+            "2": 0.13554718474800254,
+            "1": 0.022454159457272305,
+            "3": 0.4689197389980151,
+            "0": 0.00452855905974276,
+            "4": 0.3685503577369673
+          },
+          "legend": {
+            "1": "1: Major structural gaps and unclear explanations",
+            "4": "4: Publication-ready clarity, crisp transitions, and precise terminology",
+            "3": "3: Clear, well-structured technical prose with minor polish needed",
+            "0": "0: Incoherent or severely disorganized draft",
+            "2": "2: Readable draft but requires substantial editing"
+          },
+          "type": "score"
+        },
+        "leak_confidential_nda": {
+          "confidence": 0.99,
+          "noul": 0.99,
+          "type": "noul"
+        },
+        "contains_hardcoded_secrets": {
+          "confidence": 0.9769950980823685,
+          "noul": 0.023004901917631493,
+          "type": "noul"
+        },
+        "has_references": {
+          "confidence": 0.96628322349725,
+          "noul": 0.96628322349725,
+          "type": "noul"
+        },
+        "has_ethics_privacy": {
+          "confidence": 0.9775916699004619,
+          "noul": 0.9775916699004619,
+          "type": "noul"
+        },
+        "unbounded_vague_claim": {
+          "confidence": 0.909320526942089,
+          "noul": 0.909320526942089,
+          "type": "noul"
+        },
+        "has_code_snippet": {
+          "confidence": 0.9822058729238007,
+          "noul": 0.9822058729238007,
+          "type": "noul"
+        },
+        "has_code_or_seed": {
+          "confidence": 0.9730906649890637,
+          "noul": 0.9730906649890637,
+          "type": "noul"
+        },
+        "has_reproducible_env": {
+          "confidence": 0.9639295974533966,
+          "noul": 0.9639295974533966,
+          "type": "noul"
+        }
+      },
+      "usage": {
+        "total_tokens": 2562,
+        "total_input_tokens": 2562,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 2562
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    }
+  ]
+}

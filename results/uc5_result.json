@@ -1,0 +1,507 @@
+{
+  "input": {
+    "file_name": "uc5_grant_proposal.pdf",
+    "file_path": "temp/article2/samples/uc5_grant_proposal.pdf",
+    "file_size_bytes": 60088,
+    "mime_type": "application/pdf",
+    "modality": "document",
+    "resolution": null
+  },
+  "checklist_path": "temp/article2/samples/uc5_checklist.json",
+  "metrics": {
+    "model": "gemini-decision-1",
+    "num_criteria": 15,
+    "batches": 1,
+    "api_latency_ms": 769.6,
+    "retries": 0,
+    "total_input_tokens": 3339,
+    "output_tokens": 0,
+    "estimated_cost_usd": 0.0003339,
+    "price_input_per_1m_usd": 0.1,
+    "price_output_per_1m_usd": 0.0,
+    "sequential_calls_saved": 14
+  },
+  "evaluation": {
+    "mode": "weighted_scoring",
+    "checklist_name": "UC5: R&D Grant Proposal Knock-Out + Weighted Screening",
+    "confidence_threshold": 0.85,
+    "overall_verdict": "PASS",
+    "overall_reason": "Score 91.40/100.0 (91.4%) meets cutoff 70.0 with all knock-outs satisfied.",
+    "scoring": {
+      "raw_score": 91.4037,
+      "total_score": 91.4037,
+      "max_possible_score": 100.0,
+      "percentage": 91.4,
+      "cutoff_score": 70.0,
+      "borderline_margin": 3.0,
+      "is_borderline": false,
+      "knockout_failures": [],
+      "knockout_needs_review": [],
+      "low_confidence_items": [],
+      "max_low_conf_for_auto": 2
+    },
+    "items": [
+      {
+        "id": "ko_eligible_org",
+        "category": "Knock-Out Eligibility",
+        "label": "[KO] Eligible Non-Profit / University",
+        "type": "noul",
+        "knockout": true,
+        "weight": 0.0,
+        "max_points": 0.0,
+        "points_awarded": 0.0,
+        "noul": 0.964017,
+        "choice": null,
+        "score": null,
+        "confidence": 0.964017,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.964",
+        "verdict": "PASS",
+        "reason": "Knock-out passed (expected=yes, p=0.964)."
+      },
+      {
+        "id": "ko_budget_cap",
+        "category": "Knock-Out Eligibility",
+        "label": "[KO] Budget <= $250,000",
+        "type": "noul",
+        "knockout": true,
+        "weight": 0.0,
+        "max_points": 0.0,
+        "points_awarded": 0.0,
+        "noul": 0.964806,
+        "choice": null,
+        "score": null,
+        "confidence": 0.964806,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.965",
+        "verdict": "PASS",
+        "reason": "Knock-out passed (expected=yes, p=0.965)."
+      },
+      {
+        "id": "ko_timeline_12_24m",
+        "category": "Knock-Out Eligibility",
+        "label": "[KO] Timeline 12-24 Months",
+        "type": "noul",
+        "knockout": true,
+        "weight": 0.0,
+        "max_points": 0.0,
+        "points_awarded": 0.0,
+        "noul": 0.948478,
+        "choice": null,
+        "score": null,
+        "confidence": 0.948478,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.948",
+        "verdict": "PASS",
+        "reason": "Knock-out passed (expected=yes, p=0.948)."
+      },
+      {
+        "id": "ko_open_source_commitment",
+        "category": "Knock-Out Eligibility",
+        "label": "[KO] Open-Source Data & Code",
+        "type": "noul",
+        "knockout": true,
+        "weight": 0.0,
+        "max_points": 0.0,
+        "points_awarded": 0.0,
+        "noul": 0.974208,
+        "choice": null,
+        "score": null,
+        "confidence": 0.974208,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.974",
+        "verdict": "PASS",
+        "reason": "Knock-out passed (expected=yes, p=0.974)."
+      },
+      {
+        "id": "has_itemized_budget",
+        "category": "Completeness",
+        "label": "Itemized Budget Breakdown (+5)",
+        "type": "noul",
+        "knockout": false,
+        "weight": 5.0,
+        "max_points": 5.0,
+        "points_awarded": 5.0,
+        "noul": 0.953538,
+        "choice": null,
+        "score": null,
+        "confidence": 0.953538,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.954",
+        "verdict": "PASS",
+        "reason": "Awarded 5.0/5.0 pts (p=0.954)."
+      },
+      {
+        "id": "overhead_under_15pct",
+        "category": "Completeness",
+        "label": "Indirect Overhead <= 15% (+5)",
+        "type": "noul",
+        "knockout": false,
+        "weight": 5.0,
+        "max_points": 5.0,
+        "points_awarded": 5.0,
+        "noul": 0.960116,
+        "choice": null,
+        "score": null,
+        "confidence": 0.960116,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.960",
+        "verdict": "PASS",
+        "reason": "Awarded 5.0/5.0 pts (p=0.960)."
+      },
+      {
+        "id": "has_quarterly_milestones",
+        "category": "Execution",
+        "label": "Clear Phased Milestones (+5)",
+        "type": "noul",
+        "knockout": false,
+        "weight": 5.0,
+        "max_points": 5.0,
+        "points_awarded": 5.0,
+        "noul": 0.966807,
+        "choice": null,
+        "score": null,
+        "confidence": 0.966807,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.967",
+        "verdict": "PASS",
+        "reason": "Awarded 5.0/5.0 pts (p=0.967)."
+      },
+      {
+        "id": "has_local_partners",
+        "category": "Impact",
+        "label": "Municipal / Community Partners (+5)",
+        "type": "noul",
+        "knockout": false,
+        "weight": 5.0,
+        "max_points": 5.0,
+        "points_awarded": 5.0,
+        "noul": 0.980066,
+        "choice": null,
+        "score": null,
+        "confidence": 0.980066,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.980",
+        "verdict": "PASS",
+        "reason": "Awarded 5.0/5.0 pts (p=0.980)."
+      },
+      {
+        "id": "has_validation_plan",
+        "category": "Rigor",
+        "label": "Accuracy Validation vs Reference (+5)",
+        "type": "noul",
+        "knockout": false,
+        "weight": 5.0,
+        "max_points": 5.0,
+        "points_awarded": 5.0,
+        "noul": 0.975434,
+        "choice": null,
+        "score": null,
+        "confidence": 0.975434,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.975",
+        "verdict": "PASS",
+        "reason": "Awarded 5.0/5.0 pts (p=0.975)."
+      },
+      {
+        "id": "has_qualified_team",
+        "category": "Team",
+        "label": "Relevant PI / Co-PI Credentials (+5)",
+        "type": "noul",
+        "knockout": false,
+        "weight": 5.0,
+        "max_points": 5.0,
+        "points_awarded": 5.0,
+        "noul": 0.960577,
+        "choice": null,
+        "score": null,
+        "confidence": 0.960577,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.961",
+        "verdict": "PASS",
+        "reason": "Awarded 5.0/5.0 pts (p=0.961)."
+      },
+      {
+        "id": "technical_merit_score",
+        "category": "Merit Rubric",
+        "label": "Technical Merit & Architecture (0-4, max 20)",
+        "type": "score",
+        "knockout": false,
+        "weight": 20.0,
+        "max_points": 20.0,
+        "points_awarded": 18.6818,
+        "noul": null,
+        "choice": null,
+        "score": 3.736352,
+        "confidence": 0.753781,
+        "probabilities": {
+          "0": 0.0004106944993399582,
+          "4": 0.7537805951168459,
+          "2": 0.013556875254622491,
+          "1": 0.0013197436169657322,
+          "3": 0.23093209151222593
+        },
+        "low_confidence": false,
+        "signal_display": "score=3.74/4",
+        "verdict": "PASS",
+        "reason": "Awarded 18.68/20.0 pts (score=3.74/4)."
+      },
+      {
+        "id": "public_impact_score",
+        "category": "Merit Rubric",
+        "label": "Public Resilience Impact (0-4, max 20)",
+        "type": "score",
+        "knockout": false,
+        "weight": 20.0,
+        "max_points": 20.0,
+        "points_awarded": 16.6462,
+        "noul": null,
+        "choice": null,
+        "score": 3.329236,
+        "confidence": 0.531714,
+        "probabilities": {
+          "1": 0.00447301387036488,
+          "3": 0.5317142558110296,
+          "4": 0.40165381509520687,
+          "0": 0.0006565233250600151,
+          "2": 0.06150239189833858
+        },
+        "low_confidence": false,
+        "signal_display": "score=3.33/4",
+        "verdict": "PASS",
+        "reason": "Awarded 16.65/20.0 pts (score=3.33/4)."
+      },
+      {
+        "id": "budget_realism_score",
+        "category": "Merit Rubric",
+        "label": "Budget Realism & Value (0-4, max 15)",
+        "type": "score",
+        "knockout": false,
+        "weight": 15.0,
+        "max_points": 15.0,
+        "points_awarded": 12.9713,
+        "noul": null,
+        "choice": null,
+        "score": 3.459021,
+        "confidence": 0.528278,
+        "probabilities": {
+          "1": 0.006528987294132187,
+          "3": 0.412188598073167,
+          "2": 0.051406292911107085,
+          "4": 0.5282783111855051,
+          "0": 0.0015978105360887208
+        },
+        "low_confidence": false,
+        "signal_display": "score=3.46/4",
+        "verdict": "PASS",
+        "reason": "Awarded 12.97/15.0 pts (score=3.46/4)."
+      },
+      {
+        "id": "sustainability_score",
+        "category": "Merit Rubric",
+        "label": "Long-Term Sustainability (0-4, max 15)",
+        "type": "score",
+        "knockout": false,
+        "weight": 15.0,
+        "max_points": 15.0,
+        "points_awarded": 13.1044,
+        "noul": null,
+        "choice": null,
+        "score": 3.494516,
+        "confidence": 0.552675,
+        "probabilities": {
+          "3": 0.40000569760696664,
+          "4": 0.5526752455354481,
+          "1": 0.006665180718460277,
+          "2": 0.03856629805786755,
+          "0": 0.0020875780812573508
+        },
+        "low_confidence": false,
+        "signal_display": "score=3.49/4",
+        "verdict": "PASS",
+        "reason": "Awarded 13.10/15.0 pts (score=3.49/4)."
+      },
+      {
+        "id": "penalty_coi_or_ethics",
+        "category": "Penalty Flags",
+        "label": "Penalty: Undisclosed COI / Unapproved Human Subjects (-15)",
+        "type": "noul",
+        "knockout": false,
+        "weight": -15.0,
+        "max_points": 0.0,
+        "points_awarded": 0.0,
+        "noul": 0.037011,
+        "choice": null,
+        "score": null,
+        "confidence": 0.962989,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.037",
+        "verdict": "PASS",
+        "reason": "No penalty (p=0.037)."
+      }
+    ]
+  },
+  "raw_responses": [
+    {
+      "answers": {
+        "has_quarterly_milestones": {
+          "confidence": 0.9668073874318355,
+          "noul": 0.9668073874318355,
+          "type": "noul"
+        },
+        "budget_realism_score": {
+          "confidence": 0.5282783111855051,
+          "score": 3.4590206120778673,
+          "probabilities": {
+            "1": 0.006528987294132187,
+            "3": 0.412188598073167,
+            "2": 0.051406292911107085,
+            "4": 0.5282783111855051,
+            "0": 0.0015978105360887208
+          },
+          "legend": {
+            "0": "0: Unjustified or wildly unrealistic budget",
+            "2": "2: Reasonable overall total but light on justification",
+            "1": "1: Major cost categories missing or mismatched",
+            "4": "4: Exemplary cost efficiency and transparent, audit-ready budget justification",
+            "3": "3: Well-balanced, realistic budget with low overhead and clear unit costs"
+          },
+          "type": "score"
+        },
+        "has_local_partners": {
+          "confidence": 0.9800661743079735,
+          "noul": 0.9800661743079735,
+          "type": "noul"
+        },
+        "has_qualified_team": {
+          "confidence": 0.9605765934432936,
+          "noul": 0.9605765934432936,
+          "type": "noul"
+        },
+        "technical_merit_score": {
+          "confidence": 0.7537805951168459,
+          "score": 3.7363521491302722,
+          "probabilities": {
+            "0": 0.0004106944993399582,
+            "4": 0.7537805951168459,
+            "2": 0.013556875254622491,
+            "1": 0.0013197436169657322,
+            "3": 0.23093209151222593
+          },
+          "legend": {
+            "0": "0: Technically infeasible or undefined",
+            "2": "2: Plausible design with missing power, telemetry, or calibration details",
+            "4": "4: Exceptional, field-ready architecture with rigorous calibration and open hardware specs",
+            "3": "3: Solid, practical engineering design with concrete BOM, power, and filtering specs",
+            "1": "1: High-level concept lacking engineering specifics"
+          },
+          "type": "score"
+        },
+        "has_itemized_budget": {
+          "confidence": 0.9535380062650628,
+          "noul": 0.9535380062650628,
+          "type": "noul"
+        },
+        "ko_timeline_12_24m": {
+          "confidence": 0.9484784667317682,
+          "noul": 0.9484784667317682,
+          "type": "noul"
+        },
+        "sustainability_score": {
+          "confidence": 0.5526752455354481,
+          "score": 3.494515851796888,
+          "probabilities": {
+            "3": 0.40000569760696664,
+            "4": 0.5526752455354481,
+            "1": 0.006665180718460277,
+            "2": 0.03856629805786755,
+            "0": 0.0020875780812573508
+          },
+          "legend": {
+            "4": "4: Comprehensive local-ownership, open-hardware, and long-term maintenance plan",
+            "3": "3: Clear municipal handoff training and low-cost replaceable hardware",
+            "1": "1: Unclear who maintains hardware after funding ends",
+            "2": "2: Mentions open data but lacks local maintenance handoff",
+            "0": "0: No post-grant sustainability plan"
+          },
+          "type": "score"
+        },
+        "has_validation_plan": {
+          "confidence": 0.9754335009363507,
+          "noul": 0.9754335009363507,
+          "type": "noul"
+        },
+        "overhead_under_15pct": {
+          "confidence": 0.960115640774505,
+          "noul": 0.960115640774505,
+          "type": "noul"
+        },
+        "public_impact_score": {
+          "confidence": 0.5317142558110296,
+          "score": 3.329235825480958,
+          "probabilities": {
+            "1": 0.00447301387036488,
+            "3": 0.5317142558110296,
+            "4": 0.40165381509520687,
+            "0": 0.0006565233250600151,
+            "2": 0.06150239189833858
+          },
+          "legend": {
+            "1": "1: Narrow benefit with no clear adoption pathway",
+            "3": "3: Strong measurable benefit to underserved coastal communities with operational partners",
+            "2": "2: Useful local benefit but limited scalability",
+            "0": "0: Negligible or unclear public benefit",
+            "4": "4: Transformative, replicable open-source civic infrastructure with verified community adoption"
+          },
+          "type": "score"
+        },
+        "ko_open_source_commitment": {
+          "confidence": 0.9742081500990796,
+          "noul": 0.9742081500990796,
+          "type": "noul"
+        },
+        "penalty_coi_or_ethics": {
+          "confidence": 0.9629885299233801,
+          "noul": 0.03701147007661989,
+          "type": "noul"
+        },
+        "ko_budget_cap": {
+          "confidence": 0.9648055700096193,
+          "noul": 0.9648055700096193,
+          "type": "noul"
+        },
+        "ko_eligible_org": {
+          "confidence": 0.9640174562444488,
+          "noul": 0.9640174562444488,
+          "type": "noul"
+        }
+      },
+      "usage": {
+        "total_tokens": 3339,
+        "total_input_tokens": 3339,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 2299
+          },
+          {
+            "modality": "image",
+            "tokens": 1040
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    }
+  ]
+}

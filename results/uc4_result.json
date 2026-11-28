@@ -1,0 +1,483 @@
+{
+  "input": {
+    "file_name": "uc4_student_essay.pdf",
+    "file_path": "temp/article2/samples/uc4_student_essay.pdf",
+    "file_size_bytes": 52224,
+    "mime_type": "application/pdf",
+    "modality": "document",
+    "resolution": null
+  },
+  "checklist_path": "temp/article2/samples/uc4_checklist.json",
+  "metrics": {
+    "model": "gemini-decision-1",
+    "num_criteria": 14,
+    "batches": 1,
+    "api_latency_ms": 702.58,
+    "retries": 0,
+    "total_input_tokens": 3261,
+    "output_tokens": 0,
+    "estimated_cost_usd": 0.0003261,
+    "price_input_per_1m_usd": 0.1,
+    "price_output_per_1m_usd": 0.0,
+    "sequential_calls_saved": 13
+  },
+  "evaluation": {
+    "mode": "weighted_scoring",
+    "checklist_name": "UC4: Cybersecurity Case Study Weighted Rubric Grading",
+    "confidence_threshold": 0.85,
+    "overall_verdict": "PASS",
+    "overall_reason": "Score 86.17/100.0 (86.2%) meets cutoff 75.0 with all knock-outs satisfied.",
+    "scoring": {
+      "raw_score": 86.1735,
+      "total_score": 86.1735,
+      "max_possible_score": 100.0,
+      "percentage": 86.17,
+      "cutoff_score": 75.0,
+      "borderline_margin": 3.0,
+      "is_borderline": false,
+      "knockout_failures": [],
+      "knockout_needs_review": [],
+      "low_confidence_items": [],
+      "max_low_conf_for_auto": 2
+    },
+    "items": [
+      {
+        "id": "has_exec_summary",
+        "category": "Mandatory Elements",
+        "label": "Executive Summary Present (+5)",
+        "type": "noul",
+        "knockout": false,
+        "weight": 5.0,
+        "max_points": 5.0,
+        "points_awarded": 5.0,
+        "noul": 0.946749,
+        "choice": null,
+        "score": null,
+        "confidence": 0.946749,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.947",
+        "verdict": "PASS",
+        "reason": "Awarded 5.0/5.0 pts (p=0.947)."
+      },
+      {
+        "id": "references_nist_800_207",
+        "category": "Mandatory Elements",
+        "label": "Cites NIST SP 800-207 (+5)",
+        "type": "noul",
+        "knockout": false,
+        "weight": 5.0,
+        "max_points": 5.0,
+        "points_awarded": 5.0,
+        "noul": 0.952927,
+        "choice": null,
+        "score": null,
+        "confidence": 0.952927,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.953",
+        "verdict": "PASS",
+        "reason": "Awarded 5.0/5.0 pts (p=0.953)."
+      },
+      {
+        "id": "addresses_hipaa",
+        "category": "Mandatory Elements",
+        "label": "Maps to HIPAA Safeguards (+5)",
+        "type": "noul",
+        "knockout": false,
+        "weight": 5.0,
+        "max_points": 5.0,
+        "points_awarded": 5.0,
+        "noul": 0.965228,
+        "choice": null,
+        "score": null,
+        "confidence": 0.965228,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.965",
+        "verdict": "PASS",
+        "reason": "Awarded 5.0/5.0 pts (p=0.965)."
+      },
+      {
+        "id": "has_phased_roadmap",
+        "category": "Mandatory Elements",
+        "label": "Phased Rollout Timeline (+5)",
+        "type": "noul",
+        "knockout": false,
+        "weight": 5.0,
+        "max_points": 5.0,
+        "points_awarded": 5.0,
+        "noul": 0.930525,
+        "choice": null,
+        "score": null,
+        "confidence": 0.930525,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.931",
+        "verdict": "PASS",
+        "reason": "Awarded 5.0/5.0 pts (p=0.931)."
+      },
+      {
+        "id": "addresses_legacy_iomt",
+        "category": "Mandatory Elements",
+        "label": "Handles Legacy IoMT Devices (+5)",
+        "type": "noul",
+        "knockout": false,
+        "weight": 5.0,
+        "max_points": 5.0,
+        "points_awarded": 5.0,
+        "noul": 0.853983,
+        "choice": null,
+        "score": null,
+        "confidence": 0.853983,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.854",
+        "verdict": "PASS",
+        "reason": "Awarded 5.0/5.0 pts (p=0.854)."
+      },
+      {
+        "id": "has_3yr_tco_budget",
+        "category": "Mandatory Elements",
+        "label": "Detailed 3-Year TCO Budget Table (+5)",
+        "type": "noul",
+        "knockout": false,
+        "weight": 5.0,
+        "max_points": 5.0,
+        "points_awarded": 0.0,
+        "noul": 0.027917,
+        "choice": null,
+        "score": null,
+        "confidence": 0.972083,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.028",
+        "verdict": "FAIL",
+        "reason": "Awarded 0.0/5.0 pts (p=0.028)."
+      },
+      {
+        "id": "threat_modeling_score",
+        "category": "Rubric Dimensions",
+        "label": "Threat Modeling Depth (0-4, max 15)",
+        "type": "score",
+        "knockout": false,
+        "weight": 15.0,
+        "max_points": 15.0,
+        "points_awarded": 13.3055,
+        "noul": null,
+        "choice": null,
+        "score": 3.548143,
+        "confidence": 0.597547,
+        "probabilities": {
+          "4": 0.5975468203247027,
+          "0": 0.000952752457961153,
+          "3": 0.3601179364677976,
+          "2": 0.03621918260938241,
+          "1": 0.005163308140156099
+        },
+        "low_confidence": false,
+        "signal_display": "score=3.55/4",
+        "verdict": "PASS",
+        "reason": "Awarded 13.31/15.0 pts (score=3.55/4)."
+      },
+      {
+        "id": "architecture_rigor_score",
+        "category": "Rubric Dimensions",
+        "label": "Zero-Trust Architecture Rigor (0-4, max 20)",
+        "type": "score",
+        "knockout": false,
+        "weight": 20.0,
+        "max_points": 20.0,
+        "points_awarded": 17.4333,
+        "noul": null,
+        "choice": null,
+        "score": 3.486655,
+        "confidence": 0.551174,
+        "probabilities": {
+          "4": 0.5511742427409582,
+          "3": 0.39448465424663537,
+          "0": 0.0013317611417934764,
+          "2": 0.0454948624661924,
+          "1": 0.007514479404420621
+        },
+        "low_confidence": false,
+        "signal_display": "score=3.49/4",
+        "verdict": "PASS",
+        "reason": "Awarded 17.43/20.0 pts (score=3.49/4)."
+      },
+      {
+        "id": "operational_feasibility_score",
+        "category": "Rubric Dimensions",
+        "label": "Clinical Operational Feasibility (0-4, max 20)",
+        "type": "score",
+        "knockout": false,
+        "weight": 20.0,
+        "max_points": 20.0,
+        "points_awarded": 17.1343,
+        "noul": null,
+        "choice": null,
+        "score": 3.42685,
+        "confidence": 0.519361,
+        "probabilities": {
+          "1": 0.009088362620569222,
+          "2": 0.0687359125035017,
+          "4": 0.5193610412576505,
+          "0": 0.001866133594844513,
+          "3": 0.40094855002343405
+        },
+        "low_confidence": false,
+        "signal_display": "score=3.43/4",
+        "verdict": "PASS",
+        "reason": "Awarded 17.13/20.0 pts (score=3.43/4)."
+      },
+      {
+        "id": "writing_coherence_score",
+        "category": "Rubric Dimensions",
+        "label": "Clarity & Executive Communication (0-4, max 15)",
+        "type": "score",
+        "knockout": false,
+        "weight": 15.0,
+        "max_points": 15.0,
+        "points_awarded": 13.3004,
+        "noul": null,
+        "choice": null,
+        "score": 3.546778,
+        "confidence": 0.597474,
+        "probabilities": {
+          "3": 0.3588007096637572,
+          "1": 0.004532383768573007,
+          "0": 0.001218588541183377,
+          "2": 0.03797467180459337,
+          "4": 0.5974736462218929
+        },
+        "low_confidence": false,
+        "signal_display": "score=3.55/4",
+        "verdict": "PASS",
+        "reason": "Awarded 13.30/15.0 pts (score=3.55/4)."
+      },
+      {
+        "id": "penalty_off_topic",
+        "category": "Penalty Flags",
+        "label": "Penalty: Off-Topic Submission (-15)",
+        "type": "noul",
+        "knockout": false,
+        "weight": -15.0,
+        "max_points": 0.0,
+        "points_awarded": 0.0,
+        "noul": 0.030775,
+        "choice": null,
+        "score": null,
+        "confidence": 0.969225,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.031",
+        "verdict": "PASS",
+        "reason": "No penalty (p=0.031)."
+      },
+      {
+        "id": "penalty_factual_blunder",
+        "category": "Penalty Flags",
+        "label": "Penalty: Severe Technical Error (-10)",
+        "type": "noul",
+        "knockout": false,
+        "weight": -10.0,
+        "max_points": 0.0,
+        "points_awarded": 0.0,
+        "noul": 0.039096,
+        "choice": null,
+        "score": null,
+        "confidence": 0.960904,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.039",
+        "verdict": "PASS",
+        "reason": "No penalty (p=0.039)."
+      },
+      {
+        "id": "penalty_placeholder_text",
+        "category": "Penalty Flags",
+        "label": "Penalty: Unfinished Placeholder Text (-10)",
+        "type": "noul",
+        "knockout": false,
+        "weight": -10.0,
+        "max_points": 0.0,
+        "points_awarded": 0.0,
+        "noul": 0.041914,
+        "choice": null,
+        "score": null,
+        "confidence": 0.958086,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.042",
+        "verdict": "PASS",
+        "reason": "No penalty (p=0.042)."
+      },
+      {
+        "id": "penalty_missing_conclusion",
+        "category": "Penalty Flags",
+        "label": "Penalty: Missing Conclusion (-10)",
+        "type": "noul",
+        "knockout": false,
+        "weight": -10.0,
+        "max_points": 0.0,
+        "points_awarded": 0.0,
+        "noul": 0.021125,
+        "choice": null,
+        "score": null,
+        "confidence": 0.978875,
+        "probabilities": null,
+        "low_confidence": false,
+        "signal_display": "p=0.021",
+        "verdict": "PASS",
+        "reason": "No penalty (p=0.021)."
+      }
+    ]
+  },
+  "raw_responses": [
+    {
+      "answers": {
+        "has_phased_roadmap": {
+          "confidence": 0.930525230713904,
+          "noul": 0.930525230713904,
+          "type": "noul"
+        },
+        "architecture_rigor_score": {
+          "confidence": 0.5511742427409582,
+          "score": 3.486655138040544,
+          "probabilities": {
+            "4": 0.5511742427409582,
+            "3": 0.39448465424663537,
+            "0": 0.0013317611417934764,
+            "2": 0.0454948624661924,
+            "1": 0.007514479404420621
+          },
+          "legend": {
+            "1": "1: Superficial or technically flawed architecture",
+            "0": "0: No architectural design provided",
+            "3": "3: Solid multi-pillar ZTA covering identity, devices, micro-segmentation, and SIEM",
+            "4": "4: Comprehensive, production-grade NIST 800-207 architecture with clear PE/PA/PEP design",
+            "2": "2: Covers 1-2 pillars (e.g., MFA only) but misses segmentation/telemetry"
+          },
+          "type": "score"
+        },
+        "addresses_hipaa": {
+          "confidence": 0.9652278594974332,
+          "noul": 0.9652278594974332,
+          "type": "noul"
+        },
+        "has_exec_summary": {
+          "confidence": 0.9467490652613734,
+          "noul": 0.9467490652613734,
+          "type": "noul"
+        },
+        "operational_feasibility_score": {
+          "confidence": 0.5193610412576505,
+          "score": 3.426850002728477,
+          "probabilities": {
+            "1": 0.009088362620569222,
+            "2": 0.0687359125035017,
+            "4": 0.5193610412576505,
+            "0": 0.001866133594844513,
+            "3": 0.40094855002343405
+          },
+          "legend": {
+            "1": "1: Unrealistic big-bang migration that would disrupt patient care",
+            "4": "4: Exceptional operational pragmatism with phased milestones, break-glass, and legacy mitigations",
+            "2": "2: Mentions phased rollout but overlooks clinician friction or emergency access",
+            "0": "0: Ignores clinical operations entirely",
+            "3": "3: Practical phased plan addressing clinician workflow and emergency access"
+          },
+          "type": "score"
+        },
+        "penalty_factual_blunder": {
+          "confidence": 0.9609041761570891,
+          "noul": 0.039095823842910875,
+          "type": "noul"
+        },
+        "penalty_placeholder_text": {
+          "confidence": 0.9580860361914779,
+          "noul": 0.041913963808522074,
+          "type": "noul"
+        },
+        "has_3yr_tco_budget": {
+          "confidence": 0.9720828072720139,
+          "noul": 0.027917192727986075,
+          "type": "noul"
+        },
+        "penalty_off_topic": {
+          "confidence": 0.9692247939988972,
+          "noul": 0.030775206001102874,
+          "type": "noul"
+        },
+        "addresses_legacy_iomt": {
+          "confidence": 0.8539827290823048,
+          "noul": 0.8539827290823048,
+          "type": "noul"
+        },
+        "references_nist_800_207": {
+          "confidence": 0.9529265325055142,
+          "noul": 0.9529265325055142,
+          "type": "noul"
+        },
+        "threat_modeling_score": {
+          "confidence": 0.5975468203247027,
+          "score": 3.548142764061125,
+          "probabilities": {
+            "4": 0.5975468203247027,
+            "0": 0.000952752457961153,
+            "3": 0.3601179364677976,
+            "2": 0.03621918260938241,
+            "1": 0.005163308140156099
+          },
+          "legend": {
+            "0": "0: No threat model presented",
+            "4": "4: Rigorous MITRE ATT&CK-grounded threat analysis directly linked to controls",
+            "1": "1: Generic security buzzwords without healthcare context",
+            "3": "3: Clear healthcare threat model referencing specific lateral-movement vectors",
+            "2": "2: Identifies basic threats but lacks concrete attack paths"
+          },
+          "type": "score"
+        },
+        "penalty_missing_conclusion": {
+          "confidence": 0.9788750466869973,
+          "noul": 0.02112495331300268,
+          "type": "noul"
+        },
+        "writing_coherence_score": {
+          "confidence": 0.5974736462218929,
+          "score": 3.5467784412566035,
+          "probabilities": {
+            "3": 0.3588007096637572,
+            "1": 0.004532383768573007,
+            "0": 0.001218588541183377,
+            "2": 0.03797467180459337,
+            "4": 0.5974736462218929
+          },
+          "legend": {
+            "1": "1: Frequent clarity issues and poor section structure",
+            "3": "3: Well-organized, concise, and clear technical writing",
+            "4": "4: Crisp, executive-ready prose with logical flow and precision",
+            "2": "2: Understandable but verbose or loosely structured",
+            "0": "0: Disorganized and unreadable"
+          },
+          "type": "score"
+        }
+      },
+      "usage": {
+        "total_tokens": 3261,
+        "total_input_tokens": 3261,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 2221
+          },
+          {
+            "modality": "image",
+            "tokens": 1040
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    }
+  ]
+}

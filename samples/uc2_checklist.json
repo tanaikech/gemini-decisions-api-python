@@ -1,0 +1,199 @@
+{
+  "name": "UC2: Vendor SaaS Contract & SLA Risk Audit",
+  "description": "Automated commercial, legal, and security risk screening of third-party SaaS Master Services Agreements.",
+  "mode": "audit",
+  "confidence_threshold": 0.85,
+  "input_preamble": "Audit the attached vendor SaaS Master Services Agreement PDF strictly against each legal, commercial, and security criterion.",
+  "criteria": [
+    {
+      "id": "customer_owns_data",
+      "category": "IP & Data",
+      "label": "Customer Retains Data Ownership",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the contract explicitly state that the Customer retains ownership of all Customer Data?"
+    },
+    {
+      "id": "no_ai_training_on_data",
+      "category": "IP & Data",
+      "label": "Prohibits AI Model Training on Data",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the contract prohibit the vendor from using Customer Data to train foundation or third-party AI/ML models?"
+    },
+    {
+      "id": "data_deletion_30d",
+      "category": "IP & Data",
+      "label": "Data Deletion <= 30 Days",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the contract require permanent deletion of Customer Data within 30 days after termination or export?"
+    },
+    {
+      "id": "soc2_or_iso27001",
+      "category": "Security",
+      "label": "SOC 2 Type II / ISO 27001",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the vendor commit to maintaining SOC 2 Type II or ISO 27001 security certification?"
+    },
+    {
+      "id": "encryption_at_rest_transit",
+      "category": "Security",
+      "label": "AES-256 & TLS 1.3 Encryption",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the contract specify strong encryption both in transit (TLS 1.2/1.3) and at rest (AES-256)?"
+    },
+    {
+      "id": "breach_notice_72h",
+      "category": "Security",
+      "label": "Breach Notice <= 72 Hours",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the vendor commit to notifying the Customer of a confirmed data breach within 72 hours or less?"
+    },
+    {
+      "id": "subprocessor_notice",
+      "category": "Security",
+      "label": "Subprocessor Advance Notice",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the contract require advance written notice (e.g., 30 days) and an objection right before adding new subprocessors?"
+    },
+    {
+      "id": "cyber_insurance_5m",
+      "category": "Risk",
+      "label": "Cyber Insurance >= $5M",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the vendor commit to maintaining Cyber Liability insurance of at least $5,000,000?"
+    },
+    {
+      "id": "governing_law_specified",
+      "category": "Legal",
+      "label": "Governing Law Explicitly Defined",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the contract explicitly designate a governing law jurisdiction and venue?"
+    },
+    {
+      "id": "termination_for_cause",
+      "category": "Legal",
+      "label": "Mutual Termination for Cause",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the contract allow either party to terminate for uncured material breach (e.g., 30-day cure period)?"
+    },
+    {
+      "id": "sla_meets_99_9",
+      "category": "SLA",
+      "label": "Uptime SLA >= 99.9%",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the SLA guarantee at least 99.9% monthly uptime availability?"
+    },
+    {
+      "id": "hipaa_baa_included",
+      "category": "Compliance",
+      "label": "HIPAA BAA Coverage Included",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the vendor agree to execute a HIPAA Business Associate Agreement (BAA) covering Protected Health Information?"
+    },
+    {
+      "id": "risk_auto_renewal_long_notice",
+      "category": "Commercial Risk",
+      "label": "Long Auto-Renewal Notice (>60d)",
+      "type": "noul",
+      "expected": "no",
+      "instructions": "Does the contract include an automatic renewal clause requiring more than 60 days advance notice to cancel?"
+    },
+    {
+      "id": "risk_renewal_price_hike",
+      "category": "Commercial Risk",
+      "label": "Unilateral Renewal Fee Hike (>5%)",
+      "type": "noul",
+      "expected": "no",
+      "instructions": "Does the vendor reserve the right to raise renewal subscription fees by more than 5% without mutual written agreement?"
+    },
+    {
+      "id": "risk_uncapped_customer_indemnity",
+      "category": "Legal Risk",
+      "label": "Uncapped Customer Indemnification",
+      "type": "noul",
+      "expected": "no",
+      "instructions": "Does the contract impose an uncapped indemnification obligation on the Customer?"
+    },
+    {
+      "id": "risk_low_vendor_liability_cap",
+      "category": "Legal Risk",
+      "label": "Vendor Cap < 12 Months Fees",
+      "type": "noul",
+      "expected": "no",
+      "instructions": "Is the vendor's aggregate liability cap strictly less than 12 months of subscription fees (e.g., capped at 3 or 6 months)?"
+    },
+    {
+      "id": "termination_for_convenience",
+      "category": "Commercial",
+      "label": "Customer Termination for Convenience",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the contract grant the Customer a right to terminate for convenience during an active term?"
+    },
+    {
+      "id": "liability_posture",
+      "category": "Classification",
+      "label": "Liability Balance Posture",
+      "type": "choice",
+      "fail_choices": [
+        "heavily_vendor_favorable"
+      ],
+      "review_choices": [
+        "moderately_vendor_favorable"
+      ],
+      "instructions": "Classify the overall risk allocation of the indemnification and limitation of liability clauses.",
+      "criteria": {
+        "customer_favorable": "Mutual caps >= 12 months fees with strong vendor indemnities.",
+        "balanced": "Standard 12-month mutual cap with symmetric carve-outs.",
+        "moderately_vendor_favorable": "Minor asymmetries such as 6-month cap or narrow remedies.",
+        "heavily_vendor_favorable": "Severe imbalance such as <= 3-month vendor cap combined with uncapped customer indemnification."
+      }
+    },
+    {
+      "id": "negotiation_priority",
+      "category": "Classification",
+      "label": "Legal Escalation Priority",
+      "type": "choice",
+      "fail_choices": [
+        "block_and_redline"
+      ],
+      "review_choices": [
+        "minor_redline"
+      ],
+      "instructions": "Select the appropriate legal review action for this contract before signature.",
+      "criteria": {
+        "auto_approve": "Standard low-risk commercial terms; safe to sign as-is.",
+        "minor_redline": "Acceptable core terms with 1-2 minor commercial edits needed.",
+        "block_and_redline": "Contains major red flags (uncapped customer indemnity, 3-month vendor cap, 90-day auto-renewal) requiring mandatory legal redlining."
+      }
+    },
+    {
+      "id": "commercial_favorability_score",
+      "category": "Quality",
+      "label": "Customer Commercial Favorability (0-4)",
+      "type": "score",
+      "pass_min": 2.5,
+      "fail_max": 1.5,
+      "max_scale": 4,
+      "instructions": "Rate how commercially favorable this SaaS agreement is for the Customer on a 0-4 scale.",
+      "criteria": [
+        "0: Predatory or unacceptable one-sided terms across all sections",
+        "1: Heavily vendor-biased liability, renewal, and SLA terms requiring major renegotiation",
+        "2: Mixed terms \u2014 strong security controls but notable commercial/liability red flags",
+        "3: Generally fair enterprise terms with only minor adjustments needed",
+        "4: Highly customer-friendly terms across SLA, liability, pricing, and security"
+      ]
+    }
+  ]
+}

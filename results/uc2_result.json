@@ -1,0 +1,479 @@
+{
+  "input": {
+    "file_name": "uc2_vendor_contract.pdf",
+    "file_path": "temp/article2/samples/uc2_vendor_contract.pdf",
+    "file_size_bytes": 53951,
+    "mime_type": "application/pdf",
+    "modality": "document",
+    "resolution": null
+  },
+  "checklist_path": "temp/article2/samples/uc2_checklist.json",
+  "metrics": {
+    "model": "gemini-decision-1",
+    "num_criteria": 20,
+    "batches": 1,
+    "api_latency_ms": 856.42,
+    "retries": 0,
+    "total_input_tokens": 3809,
+    "output_tokens": 0,
+    "estimated_cost_usd": 0.0003809,
+    "price_input_per_1m_usd": 0.1,
+    "price_output_per_1m_usd": 0.0,
+    "sequential_calls_saved": 19
+  },
+  "evaluation": {
+    "mode": "audit",
+    "checklist_name": "UC2: Vendor SaaS Contract & SLA Risk Audit",
+    "confidence_threshold": 0.85,
+    "overall_verdict": "FAIL",
+    "summary": {
+      "total": 20,
+      "pass": 9,
+      "fail": 10,
+      "needs_review": 1
+    },
+    "items": [
+      {
+        "id": "customer_owns_data",
+        "category": "IP & Data",
+        "label": "Customer Retains Data Ownership",
+        "type": "noul",
+        "noul": 0.967799,
+        "choice": null,
+        "score": null,
+        "confidence": 0.967799,
+        "probabilities": null,
+        "signal_display": "p=0.968 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.968 >= 0.85."
+      },
+      {
+        "id": "no_ai_training_on_data",
+        "category": "IP & Data",
+        "label": "Prohibits AI Model Training on Data",
+        "type": "noul",
+        "noul": 0.976578,
+        "choice": null,
+        "score": null,
+        "confidence": 0.976578,
+        "probabilities": null,
+        "signal_display": "p=0.977 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.977 >= 0.85."
+      },
+      {
+        "id": "data_deletion_30d",
+        "category": "IP & Data",
+        "label": "Data Deletion <= 30 Days",
+        "type": "noul",
+        "noul": 0.835169,
+        "choice": null,
+        "score": null,
+        "confidence": 0.835169,
+        "probabilities": null,
+        "signal_display": "p=0.835 (exp=yes)",
+        "verdict": "NEEDS_REVIEW",
+        "reason": "Confidence 0.835 < threshold 0.85."
+      },
+      {
+        "id": "soc2_or_iso27001",
+        "category": "Security",
+        "label": "SOC 2 Type II / ISO 27001",
+        "type": "noul",
+        "noul": 0.971797,
+        "choice": null,
+        "score": null,
+        "confidence": 0.971797,
+        "probabilities": null,
+        "signal_display": "p=0.972 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.972 >= 0.85."
+      },
+      {
+        "id": "encryption_at_rest_transit",
+        "category": "Security",
+        "label": "AES-256 & TLS 1.3 Encryption",
+        "type": "noul",
+        "noul": 0.95939,
+        "choice": null,
+        "score": null,
+        "confidence": 0.95939,
+        "probabilities": null,
+        "signal_display": "p=0.959 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.959 >= 0.85."
+      },
+      {
+        "id": "breach_notice_72h",
+        "category": "Security",
+        "label": "Breach Notice <= 72 Hours",
+        "type": "noul",
+        "noul": 0.961209,
+        "choice": null,
+        "score": null,
+        "confidence": 0.961209,
+        "probabilities": null,
+        "signal_display": "p=0.961 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.961 >= 0.85."
+      },
+      {
+        "id": "subprocessor_notice",
+        "category": "Security",
+        "label": "Subprocessor Advance Notice",
+        "type": "noul",
+        "noul": 0.967651,
+        "choice": null,
+        "score": null,
+        "confidence": 0.967651,
+        "probabilities": null,
+        "signal_display": "p=0.968 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.968 >= 0.85."
+      },
+      {
+        "id": "cyber_insurance_5m",
+        "category": "Risk",
+        "label": "Cyber Insurance >= $5M",
+        "type": "noul",
+        "noul": 0.968866,
+        "choice": null,
+        "score": null,
+        "confidence": 0.968866,
+        "probabilities": null,
+        "signal_display": "p=0.969 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.969 >= 0.85."
+      },
+      {
+        "id": "governing_law_specified",
+        "category": "Legal",
+        "label": "Governing Law Explicitly Defined",
+        "type": "noul",
+        "noul": 0.961239,
+        "choice": null,
+        "score": null,
+        "confidence": 0.961239,
+        "probabilities": null,
+        "signal_display": "p=0.961 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.961 >= 0.85."
+      },
+      {
+        "id": "termination_for_cause",
+        "category": "Legal",
+        "label": "Mutual Termination for Cause",
+        "type": "noul",
+        "noul": 0.968679,
+        "choice": null,
+        "score": null,
+        "confidence": 0.968679,
+        "probabilities": null,
+        "signal_display": "p=0.969 (exp=yes)",
+        "verdict": "PASS",
+        "reason": "p(yes)=0.969 >= 0.85."
+      },
+      {
+        "id": "sla_meets_99_9",
+        "category": "SLA",
+        "label": "Uptime SLA >= 99.9%",
+        "type": "noul",
+        "noul": 0.022187,
+        "choice": null,
+        "score": null,
+        "confidence": 0.977813,
+        "probabilities": null,
+        "signal_display": "p=0.022 (exp=yes)",
+        "verdict": "FAIL",
+        "reason": "p(yes)=0.022 <= 0.15."
+      },
+      {
+        "id": "hipaa_baa_included",
+        "category": "Compliance",
+        "label": "HIPAA BAA Coverage Included",
+        "type": "noul",
+        "noul": 0.040554,
+        "choice": null,
+        "score": null,
+        "confidence": 0.959446,
+        "probabilities": null,
+        "signal_display": "p=0.041 (exp=yes)",
+        "verdict": "FAIL",
+        "reason": "p(yes)=0.041 <= 0.15."
+      },
+      {
+        "id": "risk_auto_renewal_long_notice",
+        "category": "Commercial Risk",
+        "label": "Long Auto-Renewal Notice (>60d)",
+        "type": "noul",
+        "noul": 0.966608,
+        "choice": null,
+        "score": null,
+        "confidence": 0.966608,
+        "probabilities": null,
+        "signal_display": "p=0.967 (exp=no)",
+        "verdict": "FAIL",
+        "reason": "Risk flag triggered: p(yes)=0.967 >= 0.85."
+      },
+      {
+        "id": "risk_renewal_price_hike",
+        "category": "Commercial Risk",
+        "label": "Unilateral Renewal Fee Hike (>5%)",
+        "type": "noul",
+        "noul": 0.97769,
+        "choice": null,
+        "score": null,
+        "confidence": 0.97769,
+        "probabilities": null,
+        "signal_display": "p=0.978 (exp=no)",
+        "verdict": "FAIL",
+        "reason": "Risk flag triggered: p(yes)=0.978 >= 0.85."
+      },
+      {
+        "id": "risk_uncapped_customer_indemnity",
+        "category": "Legal Risk",
+        "label": "Uncapped Customer Indemnification",
+        "type": "noul",
+        "noul": 0.972852,
+        "choice": null,
+        "score": null,
+        "confidence": 0.972852,
+        "probabilities": null,
+        "signal_display": "p=0.973 (exp=no)",
+        "verdict": "FAIL",
+        "reason": "Risk flag triggered: p(yes)=0.973 >= 0.85."
+      },
+      {
+        "id": "risk_low_vendor_liability_cap",
+        "category": "Legal Risk",
+        "label": "Vendor Cap < 12 Months Fees",
+        "type": "noul",
+        "noul": 0.961065,
+        "choice": null,
+        "score": null,
+        "confidence": 0.961065,
+        "probabilities": null,
+        "signal_display": "p=0.961 (exp=no)",
+        "verdict": "FAIL",
+        "reason": "Risk flag triggered: p(yes)=0.961 >= 0.85."
+      },
+      {
+        "id": "termination_for_convenience",
+        "category": "Commercial",
+        "label": "Customer Termination for Convenience",
+        "type": "noul",
+        "noul": 0.027124,
+        "choice": null,
+        "score": null,
+        "confidence": 0.972876,
+        "probabilities": null,
+        "signal_display": "p=0.027 (exp=yes)",
+        "verdict": "FAIL",
+        "reason": "p(yes)=0.027 <= 0.15."
+      },
+      {
+        "id": "liability_posture",
+        "category": "Classification",
+        "label": "Liability Balance Posture",
+        "type": "choice",
+        "noul": null,
+        "choice": "heavily_vendor_favorable",
+        "score": null,
+        "confidence": 0.98352,
+        "probabilities": {
+          "balanced": 0.0015043623509837152,
+          "heavily_vendor_favorable": 0.983520081069084,
+          "moderately_vendor_favorable": 0.013445754250595715,
+          "customer_favorable": 0.0015298023293367027
+        },
+        "signal_display": "choice=heavily_vendor_favorable",
+        "verdict": "FAIL",
+        "reason": "Selected fail choice 'heavily_vendor_favorable' (conf=0.984)."
+      },
+      {
+        "id": "negotiation_priority",
+        "category": "Classification",
+        "label": "Legal Escalation Priority",
+        "type": "choice",
+        "noul": null,
+        "choice": "block_and_redline",
+        "score": null,
+        "confidence": 0.962386,
+        "probabilities": {
+          "minor_redline": 0.03277837243865914,
+          "auto_approve": 0.004835972125199972,
+          "block_and_redline": 0.9623856554361409
+        },
+        "signal_display": "choice=block_and_redline",
+        "verdict": "FAIL",
+        "reason": "Selected fail choice 'block_and_redline' (conf=0.962)."
+      },
+      {
+        "id": "commercial_favorability_score",
+        "category": "Quality",
+        "label": "Customer Commercial Favorability (0-4)",
+        "type": "score",
+        "noul": null,
+        "choice": null,
+        "score": 1.425509,
+        "confidence": 0.50719,
+        "probabilities": {
+          "0": 0.06316136829482089,
+          "4": 0.005913156276506469,
+          "1": 0.5071899957272826,
+          "3": 0.04719536829211138,
+          "2": 0.37654011140927857
+        },
+        "signal_display": "score=1.43/4",
+        "verdict": "FAIL",
+        "reason": "Expected score 1.43 < fail_max 1.50."
+      }
+    ]
+  },
+  "raw_responses": [
+    {
+      "answers": {
+        "cyber_insurance_5m": {
+          "confidence": 0.9688660722190922,
+          "noul": 0.9688660722190922,
+          "type": "noul"
+        },
+        "commercial_favorability_score": {
+          "confidence": 0.5071899957272826,
+          "score": 1.4255089485281998,
+          "probabilities": {
+            "0": 0.06316136829482089,
+            "4": 0.005913156276506469,
+            "1": 0.5071899957272826,
+            "3": 0.04719536829211138,
+            "2": 0.37654011140927857
+          },
+          "legend": {
+            "4": "4: Highly customer-friendly terms across SLA, liability, pricing, and security",
+            "0": "0: Predatory or unacceptable one-sided terms across all sections",
+            "3": "3: Generally fair enterprise terms with only minor adjustments needed",
+            "1": "1: Heavily vendor-biased liability, renewal, and SLA terms requiring major renegotiation",
+            "2": "2: Mixed terms — strong security controls but notable commercial/liability red flags"
+          },
+          "type": "score"
+        },
+        "encryption_at_rest_transit": {
+          "confidence": 0.9593903596846282,
+          "noul": 0.9593903596846282,
+          "type": "noul"
+        },
+        "termination_for_convenience": {
+          "confidence": 0.9728764895917985,
+          "noul": 0.027123510408201434,
+          "type": "noul"
+        },
+        "soc2_or_iso27001": {
+          "confidence": 0.9717966774468414,
+          "noul": 0.9717966774468414,
+          "type": "noul"
+        },
+        "data_deletion_30d": {
+          "confidence": 0.8351689432674193,
+          "noul": 0.8351689432674193,
+          "type": "noul"
+        },
+        "sla_meets_99_9": {
+          "confidence": 0.9778132493430183,
+          "noul": 0.022186750656981766,
+          "type": "noul"
+        },
+        "subprocessor_notice": {
+          "confidence": 0.967651464915632,
+          "noul": 0.967651464915632,
+          "type": "noul"
+        },
+        "breach_notice_72h": {
+          "confidence": 0.9612093147786717,
+          "noul": 0.9612093147786717,
+          "type": "noul"
+        },
+        "risk_renewal_price_hike": {
+          "confidence": 0.9776898678515661,
+          "noul": 0.9776898678515661,
+          "type": "noul"
+        },
+        "risk_low_vendor_liability_cap": {
+          "confidence": 0.9610652281752837,
+          "noul": 0.9610652281752837,
+          "type": "noul"
+        },
+        "no_ai_training_on_data": {
+          "confidence": 0.9765780532191773,
+          "noul": 0.9765780532191773,
+          "type": "noul"
+        },
+        "negotiation_priority": {
+          "confidence": 0.9623856554361409,
+          "choice": "block_and_redline",
+          "probabilities": {
+            "minor_redline": 0.03277837243865914,
+            "auto_approve": 0.004835972125199972,
+            "block_and_redline": 0.9623856554361409
+          },
+          "type": "choice"
+        },
+        "hipaa_baa_included": {
+          "confidence": 0.9594463564511685,
+          "noul": 0.040553643548831515,
+          "type": "noul"
+        },
+        "governing_law_specified": {
+          "confidence": 0.9612390681319706,
+          "noul": 0.9612390681319706,
+          "type": "noul"
+        },
+        "liability_posture": {
+          "confidence": 0.983520081069084,
+          "choice": "heavily_vendor_favorable",
+          "probabilities": {
+            "balanced": 0.0015043623509837152,
+            "heavily_vendor_favorable": 0.983520081069084,
+            "moderately_vendor_favorable": 0.013445754250595715,
+            "customer_favorable": 0.0015298023293367027
+          },
+          "type": "choice"
+        },
+        "termination_for_cause": {
+          "confidence": 0.9686786753374788,
+          "noul": 0.9686786753374788,
+          "type": "noul"
+        },
+        "risk_uncapped_customer_indemnity": {
+          "confidence": 0.9728519709795133,
+          "noul": 0.9728519709795133,
+          "type": "noul"
+        },
+        "risk_auto_renewal_long_notice": {
+          "confidence": 0.9666082961893178,
+          "noul": 0.9666082961893178,
+          "type": "noul"
+        },
+        "customer_owns_data": {
+          "confidence": 0.9677989723508331,
+          "noul": 0.9677989723508331,
+          "type": "noul"
+        }
+      },
+      "usage": {
+        "total_tokens": 3809,
+        "total_input_tokens": 3809,
+        "input_tokens_by_modality": [
+          {
+            "modality": "text",
+            "tokens": 2769
+          },
+          {
+            "modality": "image",
+            "tokens": 1040
+          }
+        ],
+        "total_output_tokens": 0
+      }
+    }
+  ]
+}
