@@ -1,5 +1,6 @@
 {
   "name": "UC4: Cybersecurity Case Study Weighted Rubric Grading",
+  "version": "1.0.0",
   "description": "Mode B deterministic weighted rubric combining mandatory structural items, 0-4 qualitative scores, and penalty flags.",
   "mode": "weighted_scoring",
   "confidence_threshold": 0.85,

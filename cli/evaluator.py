@@ -69,6 +69,13 @@ def validate_checklist(checklist: Any) -> None:
             f"Checklist 'mode' must be one of {sorted(VALID_MODES)}, got: {mode!r}"
         )
 
+    if "version" in checklist and checklist["version"] is not None:
+        ver = checklist["version"]
+        if not isinstance(ver, str) or not ver.strip():
+            raise ChecklistValidationError(
+                'Checklist \'version\' must be a non-empty string (in YAML, quote e.g. version: "1.0.0").'
+            )
+
     criteria = checklist.get("criteria")
     if not isinstance(criteria, list) or len(criteria) == 0:
         raise ChecklistValidationError("Checklist 'criteria' must be a non-empty list.")
@@ -94,11 +101,24 @@ def validate_checklist(checklist: Any) -> None:
         if not isinstance(instr, str) or not instr.strip():
             raise ChecklistValidationError(f"Criterion '{cid}' is missing non-empty 'instructions'.")
 
-        if qtype == "choice":
+        if qtype == "noul":
+            if "expected" in item:
+                exp = item["expected"]
+                if not isinstance(exp, str) or exp.strip().lower() not in {"yes", "no"}:
+                    raise ChecklistValidationError(
+                        f"Criterion '{cid}' field 'expected' must be string 'yes' or 'no' "
+                        f"(in YAML, quote 'yes'/'no' to prevent boolean coercion)."
+                    )
+        elif qtype == "choice":
             choices = item.get("criteria")
             if not isinstance(choices, dict) or len(choices) < 2:
                 raise ChecklistValidationError(
                     f"Choice criterion '{cid}' must define a 'criteria' object with at least 2 options."
+                )
+            if not all(isinstance(k, str) for k in choices.keys()):
+                raise ChecklistValidationError(
+                    f"Choice criterion '{cid}' 'criteria' keys must all be strings "
+                    f"(in YAML, quote keys such as 'yes', 'no', or numbers)."
                 )
         elif qtype == "score":
             rubric = item.get("criteria")
@@ -291,6 +311,7 @@ def evaluate_audit_mode(
     return {
         "mode": "audit",
         "checklist_name": checklist.get("name", "Untitled Audit"),
+        "checklist_version": checklist.get("version"),
         "confidence_threshold": threshold,
         "overall_verdict": overall_verdict,
         "summary": {
@@ -530,6 +551,7 @@ def evaluate_weighted_scoring_mode(
     return {
         "mode": "weighted_scoring",
         "checklist_name": checklist.get("name", "Untitled Weighted Rubric"),
+        "checklist_version": checklist.get("version"),
         "confidence_threshold": threshold,
         "overall_verdict": overall_verdict,
         "overall_reason": overall_reason,

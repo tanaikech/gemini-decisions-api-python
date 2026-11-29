@@ -16,6 +16,8 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 
 import requests
 
+from .governance import compute_bytes_sha256, normalize_preamble
+
 DECISIONS_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/decisions"
 DEFAULT_MODEL = "gemini-decision-1"
 MAX_QUESTIONS_PER_BATCH = 1000
@@ -85,13 +87,15 @@ def load_input_as_decisions_payload(
     ext = path.suffix.lower()
     raw_bytes = path.read_bytes()
     file_size = len(raw_bytes)
+    file_sha256 = compute_bytes_sha256(raw_bytes)
+    clean_preamble = normalize_preamble(preamble)
 
     if ext in TEXT_EXTENSIONS:
         text_content = raw_bytes.decode("utf-8")
         mime_type = "text/markdown" if ext == ".md" else "text/plain"
         shared_input: Union[str, List[Dict[str, Any]]]
-        if preamble:
-            shared_input = f"{preamble.strip()}\n\n{text_content}"
+        if clean_preamble:
+            shared_input = f"{clean_preamble}\n\n{text_content}"
         else:
             shared_input = text_content
         meta = {
@@ -101,14 +105,15 @@ def load_input_as_decisions_payload(
             "mime_type": mime_type,
             "modality": "text",
             "resolution": None,
+            "sha256": file_sha256,
         }
         return shared_input, meta
 
     if ext in PDF_EXTENSIONS:
         b64_data = base64.b64encode(raw_bytes).decode("ascii")
         blocks: List[Dict[str, Any]] = []
-        if preamble:
-            blocks.append({"type": "text", "text": preamble.strip()})
+        if clean_preamble:
+            blocks.append({"type": "text", "text": clean_preamble})
         blocks.append(
             {
                 "type": "document",
@@ -123,6 +128,7 @@ def load_input_as_decisions_payload(
             "mime_type": "application/pdf",
             "modality": "document",
             "resolution": None,
+            "sha256": file_sha256,
         }
         return blocks, meta
 
@@ -130,8 +136,8 @@ def load_input_as_decisions_payload(
         mime_type = IMAGE_MIME_BY_EXT[ext]
         b64_data = base64.b64encode(raw_bytes).decode("ascii")
         blocks = []
-        if preamble:
-            blocks.append({"type": "text", "text": preamble.strip()})
+        if clean_preamble:
+            blocks.append({"type": "text", "text": clean_preamble})
         blocks.append(
             {
                 "type": "image",
@@ -147,6 +153,7 @@ def load_input_as_decisions_payload(
             "mime_type": mime_type,
             "modality": "image",
             "resolution": res_norm,
+            "sha256": file_sha256,
         }
         return blocks, meta
 

@@ -1,5 +1,6 @@
 {
   "name": "UC2: Vendor SaaS Contract & SLA Risk Audit",
+  "version": "1.0.0",
   "description": "Automated commercial, legal, and security risk screening of third-party SaaS Master Services Agreements.",
   "mode": "audit",
   "confidence_threshold": 0.85,

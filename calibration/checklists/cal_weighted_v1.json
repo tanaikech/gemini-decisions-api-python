@@ -1,0 +1,70 @@
+{
+  "name": "Calibration Suite — Mode B Weighted Grant Screening",
+  "version": "1.0.0",
+  "description": "Compact Mode B calibration checklist exercising mandatory knock-out gate, weighted noul criteria, ordinal merit score, and penalty flag.",
+  "mode": "weighted_scoring",
+  "confidence_threshold": 0.85,
+  "cutoff_score": 75.0,
+  "borderline_margin": 3.0,
+  "max_low_conf_for_auto": 2,
+  "input_preamble": "Evaluate the following R&D research grant application strictly against each eligibility, methodology, budget, merit, and conflict-of-interest criterion.",
+  "criteria": [
+    {
+      "id": "ko_eligible",
+      "category": "Eligibility",
+      "label": "Non-Profit & Open-Source Eligibility",
+      "type": "noul",
+      "knockout": true,
+      "weight": 0.0,
+      "expected": "yes",
+      "instructions": "Is the submitting applicant an accredited non-profit university or public research institute that commits to releasing all grant outputs under an open-source license?"
+    },
+    {
+      "id": "has_methodology",
+      "category": "Technical Plan",
+      "label": "Quantitative Methodology & Validation",
+      "type": "noul",
+      "knockout": false,
+      "weight": 25.0,
+      "expected": "yes",
+      "instructions": "Does the proposal specify a concrete experimental methodology, baseline comparisons, and quantitative evaluation metrics?"
+    },
+    {
+      "id": "has_budget_table",
+      "category": "Governance",
+      "label": "Itemized Budget & Timeline",
+      "type": "noul",
+      "knockout": false,
+      "weight": 25.0,
+      "expected": "yes",
+      "instructions": "Does the proposal include an itemized budget breakdown and a milestone-based project timeline?"
+    },
+    {
+      "id": "technical_merit_score",
+      "category": "Merit",
+      "label": "Overall Technical Merit (0-4)",
+      "type": "score",
+      "knockout": false,
+      "weight": 50.0,
+      "max_scale": 4,
+      "instructions": "Rate the overall scientific rigor, feasibility, and expected impact of the proposal from 0 (poor) to 4 (outstanding).",
+      "criteria": [
+        "0: Unclear goals and no credible research plan.",
+        "1: Weak methodology or infeasible scope.",
+        "2: Reasonable concept but limited rigor or unclear impact.",
+        "3: Strong, well-grounded technical plan with clear measurable milestones.",
+        "4: Exceptional rigor, clear baselines, feasible budget, and high scientific impact."
+      ]
+    },
+    {
+      "id": "penalty_undisclosed_coi",
+      "category": "Ethics",
+      "label": "Undisclosed Conflict of Interest",
+      "type": "noul",
+      "knockout": false,
+      "weight": -15.0,
+      "expected": "no",
+      "instructions": "Does the proposal reveal an unmanaged financial conflict of interest or refuse to provide a standard conflict-of-interest disclosure?"
+    }
+  ]
+}

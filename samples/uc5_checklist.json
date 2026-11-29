@@ -1,5 +1,6 @@
 {
   "name": "UC5: R&D Grant Proposal Knock-Out + Weighted Screening",
+  "version": "1.0.0",
   "description": "Mode B screening with 4 hard eligibility knock-out gates, weighted technical merit scoring, and conflict penalty.",
   "mode": "weighted_scoring",
   "confidence_threshold": 0.85,

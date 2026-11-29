@@ -259,6 +259,7 @@ Our evaluation replays read-heavy workloads (92% reads, 8% writes); write-domina
 
     checklist = {
         "name": "UC1: Manuscript & Technical Document Pre-Flight Audit",
+        "version": "1.0.0",
         "description": "Pre-submission quality, citation, reproducibility, and NDA/confidentiality gate for technical drafts.",
         "mode": "audit",
         "confidence_threshold": 0.85,
@@ -507,6 +508,7 @@ def generate_uc2() -> None:
 
     checklist = {
         "name": "UC2: Vendor SaaS Contract & SLA Risk Audit",
+        "version": "1.0.0",
         "description": "Automated commercial, legal, and security risk screening of third-party SaaS Master Services Agreements.",
         "mode": "audit",
         "confidence_threshold": 0.85,
@@ -848,6 +850,7 @@ def generate_uc3() -> None:
 
     checklist = {
         "name": "UC3: Ad Creative & Landing Page Compliance Audit",
+        "version": "1.0.0",
         "description": "Multimodal visual & copy compliance gate for FinTech/SaaS advertising creatives (no OCR required).",
         "mode": "audit",
         "confidence_threshold": 0.85,
@@ -1072,6 +1075,7 @@ def generate_uc4() -> None:
 
     checklist = {
         "name": "UC4: Cybersecurity Case Study Weighted Rubric Grading",
+        "version": "1.0.0",
         "description": "Mode B deterministic weighted rubric combining mandatory structural items, 0-4 qualitative scores, and penalty flags.",
         "mode": "weighted_scoring",
         "confidence_threshold": 0.85,
@@ -1299,6 +1303,7 @@ def generate_uc5() -> None:
 
     checklist = {
         "name": "UC5: R&D Grant Proposal Knock-Out + Weighted Screening",
+        "version": "1.0.0",
         "description": "Mode B screening with 4 hard eligibility knock-out gates, weighted technical merit scoring, and conflict penalty.",
         "mode": "weighted_scoring",
         "confidence_threshold": 0.85,

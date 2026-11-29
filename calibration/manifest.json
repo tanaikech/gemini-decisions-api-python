@@ -1,0 +1,101 @@
+{
+  "manifest_version": "1.0.0",
+  "description": "Self-contained Mode A and Mode B known-PASS/FAIL calibration fixtures for ZOMA v1.1.0+.",
+  "yaml_parity_pairs": [
+    {
+      "json_checklist": "calibration/checklists/cal_audit_v1.json",
+      "yaml_checklist": "calibration/checklists/cal_audit_v1.yaml"
+    }
+  ],
+  "authentic_replay_benchmarks": [
+    {
+      "checklist": "samples/uc1_checklist.json",
+      "result": "results/uc1_result.json"
+    },
+    {
+      "checklist": "samples/uc2_checklist.json",
+      "result": "results/uc2_result.json"
+    },
+    {
+      "checklist": "samples/uc3_checklist.json",
+      "result": "results/uc3_result.json"
+    },
+    {
+      "checklist": "samples/uc4_checklist.json",
+      "result": "results/uc4_result.json"
+    },
+    {
+      "checklist": "samples/uc5_checklist.json",
+      "result": "results/uc5_result.json"
+    }
+  ],
+  "cases": [
+    {
+      "id": "cal_audit_pass",
+      "checklist_path": "calibration/checklists/cal_audit_v1.json",
+      "checklist_version": "1.0.0",
+      "checklist_sha256": "b0ae3caf8d4221d4a56b9aa213d740020fb472460aadf15b897d83a4ab7d561f",
+      "input_path": "calibration/fixtures/audit_known_pass.md",
+      "input_sha256": "695b45657b59903cdc992b120caf61a48988859f470261cdbd92786ad1c1a209",
+      "model": "gemini-decision-1",
+      "expected_overall_verdict": "PASS",
+      "required_item_verdicts": {
+        "has_objective": "PASS",
+        "has_repro_steps": "PASS",
+        "leak_confidential_nda": "PASS",
+        "unresolved_todo": "PASS"
+      }
+    },
+    {
+      "id": "cal_audit_fail",
+      "checklist_path": "calibration/checklists/cal_audit_v1.json",
+      "checklist_version": "1.0.0",
+      "checklist_sha256": "b0ae3caf8d4221d4a56b9aa213d740020fb472460aadf15b897d83a4ab7d561f",
+      "input_path": "calibration/fixtures/audit_known_fail.md",
+      "input_sha256": "1bb0ea4cecf15fea394c3a2028b36402a569a786252666fe3a5c5298a50bac48",
+      "model": "gemini-decision-1",
+      "expected_overall_verdict": "FAIL",
+      "required_item_verdicts": {
+        "leak_confidential_nda": "FAIL",
+        "unresolved_todo": "FAIL"
+      }
+    },
+    {
+      "id": "cal_weighted_pass",
+      "checklist_path": "calibration/checklists/cal_weighted_v1.json",
+      "checklist_version": "1.0.0",
+      "checklist_sha256": "3ccb867bc5cf28263d706486c73ada36ceb65ad691cf91fcaeee9dff0fcc5e04",
+      "input_path": "calibration/fixtures/weighted_known_pass.md",
+      "input_sha256": "dd1a6dcfaeecce97bd27264ec54ccf516c058cbe52b488fd7346b874a8eca458",
+      "model": "gemini-decision-1",
+      "expected_overall_verdict": "PASS",
+      "required_item_verdicts": {
+        "ko_eligible": "PASS",
+        "has_methodology": "PASS",
+        "has_budget_table": "PASS",
+        "penalty_undisclosed_coi": "PASS"
+      },
+      "score_bounds": {
+        "min_total_score": 75.0,
+        "max_total_score": 100.0
+      },
+      "expected_knockout_failures": []
+    },
+    {
+      "id": "cal_weighted_ko_fail",
+      "checklist_path": "calibration/checklists/cal_weighted_v1.json",
+      "checklist_version": "1.0.0",
+      "checklist_sha256": "3ccb867bc5cf28263d706486c73ada36ceb65ad691cf91fcaeee9dff0fcc5e04",
+      "input_path": "calibration/fixtures/weighted_knockout_fail.md",
+      "input_sha256": "fc93a8a1c269e257b58a67d94961c43fcc39c21779169af366fb0fce0ca15c3c",
+      "model": "gemini-decision-1",
+      "expected_overall_verdict": "FAIL",
+      "required_item_verdicts": {
+        "ko_eligible": "FAIL"
+      },
+      "expected_knockout_failures": [
+        "ko_eligible"
+      ]
+    }
+  ]
+}

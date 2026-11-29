@@ -1,5 +1,6 @@
 {
   "name": "UC3: Ad Creative & Landing Page Compliance Audit",
+  "version": "1.0.0",
   "description": "Multimodal visual & copy compliance gate for FinTech/SaaS advertising creatives (no OCR required).",
   "mode": "audit",
   "confidence_threshold": 0.85,

@@ -1,5 +1,6 @@
 {
   "name": "UC1: Manuscript & Technical Document Pre-Flight Audit",
+  "version": "1.0.0",
   "description": "Pre-submission quality, citation, reproducibility, and NDA/confidentiality gate for technical drafts.",
   "mode": "audit",
   "confidence_threshold": 0.85,

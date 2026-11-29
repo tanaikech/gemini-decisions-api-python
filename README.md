@@ -14,13 +14,14 @@ This repository is the Python counterpart to [tanaikech/gemini-decisions-api-gas
 
 - **1-Input × Up to 1,000-Criteria Single Forward Pass**: Shares a single local document across up to 1,000 structured `noul`, `choice`, and `score` questions in one API request (with automatic batching if a checklist exceeds 1,000 items).
 - **Native OCR-Free Multimodal Ingestion**: Ingests `.md`, `.txt`, `.pdf`, `.png`, `.jpg`, `.jpeg`, and `.webp` files directly as typed `text`, `document`, and `image` blocks—no external PDF text extractor or OCR middleware required.
-- **Strict Separation of AI Inference & Deterministic Scoring**:
-  - `cli/client.py` handles stateless HTTP transport (`POST https://generativelanguage.googleapis.com/v1beta/decisions`), `x-goog-api-key` header authentication, bounded exponential backoff on HTTP 429/5xx, and proto-JSON normalization.
+- **Strict Separation of AI Inference, Deterministic Scoring & Cryptographic Provenance**:
+  - `cli/client.py` handles stateless HTTP transport (`POST https://generativelanguage.googleapis.com/v1beta/decisions`), `x-goog-api-key` header authentication, bounded exponential backoff on HTTP 429/5xx, raw-byte `input.sha256` hashing, and proto-JSON normalization.
   - `cli/evaluator.py` runs completely offline in pure Python to enforce confidence gates (`0.85` default), risk-flag inversions (`expected: "no"`), hard eligibility knock-outs, weighted linear scoring, negative penalty deductions, and borderline human-review escalation—making LLM arithmetic hallucination structurally impossible.
+  - `cli/governance.py` computes RFC 8785-inspired canonical SHA-256 digests (`input_sha256`, `checklist_sha256`, `prompt_contract_sha256`, `policy_contract_sha256`, `combined_contract_sha256`) and records cleanly separated `prompt_contract`, `policy_contract`, and `provenance` blocks in every report.
 - **Two Unified Operating Modes**:
   - **Mode A (`audit`)**: Per-criterion `PASS` / `FAIL` / `NEEDS_REVIEW` auditing (manuscript semantic linting, contract/RFP risk scanning, OCR-free ad creative QA).
   - **Mode B (`weighted_scoring`)**: Deterministic weighted rubric grading and hard knock-out primary screening (essay/assignment grading, grant/pitch screening).
-- **Zero-Data Stress-Tested**: Includes `cli/test_evaluator_stress.py` covering `NaN`, `±Inf`, missing answers, boundary thresholds, negative penalty clamping, and knock-out overrides.
+- **Zero-Data Stress-Tested & Release-Calibrated**: Includes `cli/test_evaluator_stress.py` (boundary conditions, YAML 1.1 validation hardening, wire-payload invariance, and authentic v1.0.0 replay) plus a decoupled Mode A + Mode B known-PASS / known-FAIL calibration suite (`calibration/` + `cli/verify_calibration.py`).
 
 ---
 
@@ -29,27 +30,41 @@ This repository is the Python counterpart to [tanaikech/gemini-decisions-api-gas
 ```text
 gemini-decisions-api-python/
 ├── cli/
-│   ├── __init__.py                # Package metadata (v1.0.0) and public exports
+│   ├── __init__.py                # Package metadata (v1.1.0) and public exports
 │   ├── client.py                  # Stateless Gemini Decisions API HTTP & multimodal client
 │   ├── evaluator.py               # Offline pure-Python Mode A & Mode B evaluation engine
+│   ├── governance.py              # Pure-stdlib canonical SHA-256 provenance & contract builders
 │   ├── decisions_audit.py         # Main CLI entry point
-│   └── test_evaluator_stress.py   # Deterministic Stage-3 boundary & zero-data stress tests
+│   ├── verify_calibration.py      # Dual-mode (--mode offline / --mode live) calibration verifier
+│   └── test_evaluator_stress.py   # Deterministic Stage-3 boundary & governance stress tests
+├── calibration/
+│   ├── manifest.json              # Pinned SHA-256 digests & expected outcomes for Mode A/B cases
+│   ├── checklists/
+│   │   ├── cal_audit_v1.json      # Versioned Mode A calibration checklist (v1.0.0)
+│   │   ├── cal_audit_v1.yaml      # Semantic YAML twin verifying JSON==YAML hash parity
+│   │   └── cal_weighted_v1.json   # Versioned Mode B knockout + weighted calibration checklist
+│   └── fixtures/
+│       ├── audit_known_pass.md    # Calibrated Mode A known-PASS fixture
+│       ├── audit_known_fail.md    # Calibrated Mode A known-FAIL fixture (NDA leak + TODO)
+│       ├── weighted_known_pass.md # Calibrated Mode B known-PASS fixture
+│       └── weighted_knockout_fail.md # Calibrated Mode B known-FAIL fixture (knockout gate)
 ├── samples/
 │   ├── generate_samples.py        # Reproducible generator for all 5 sample inputs & checklists
 │   ├── uc1_manuscript_draft.md    # Use Case 1: Technical manuscript draft (Markdown)
-│   ├── uc1_checklist.json         # Use Case 1: Mode A checklist (18 criteria)
+│   ├── uc1_checklist.json         # Use Case 1: Mode A checklist (18 criteria, v1.0.0)
 │   ├── uc2_vendor_contract.pdf    # Use Case 2: Vendor SaaS MSA & SLA contract (PDF)
-│   ├── uc2_checklist.json         # Use Case 2: Mode A checklist (20 criteria)
+│   ├── uc2_checklist.json         # Use Case 2: Mode A checklist (20 criteria, v1.0.0)
 │   ├── uc3_ad_creative.png        # Use Case 3: FinTech ad creative / LP hero (PNG)
-│   ├── uc3_checklist.json         # Use Case 3: Mode A checklist (16 criteria)
+│   ├── uc3_checklist.json         # Use Case 3: Mode A checklist (16 criteria, v1.0.0)
 │   ├── uc4_student_essay.pdf      # Use Case 4: Cybersecurity case-study essay (PDF)
-│   ├── uc4_checklist.json         # Use Case 4: Mode B weighted rubric (14 criteria)
+│   ├── uc4_checklist.json         # Use Case 4: Mode B weighted rubric (14 criteria, v1.0.0)
 │   ├── uc5_grant_proposal.pdf     # Use Case 5: R&D grant proposal (PDF)
-│   └── uc5_checklist.json         # Use Case 5: Mode B knock-out + weighted screening (15 criteria)
+│   └── uc5_checklist.json         # Use Case 5: Mode B knock-out + weighted screening (15 criteria, v1.0.0)
 ├── results/                       # Saved live empirical JSON outputs (uc1..uc5_result.json)
 ├── images/
 │   └── hero_banner.png            # Top hero banner image
-├── requirements.txt               # Python dependencies (requests, PyYAML)
+├── .gitattributes                 # Enforces LF line endings for calibration fixtures
+├── requirements.txt               # Python dependencies (requests, optional PyYAML)
 ├── LICENSE                        # MIT License
 └── README.md
 ```
@@ -78,10 +93,11 @@ export GEMINI_API_KEY="your-gemini-api-key"
 
 ### 3. Verify Offline Before Spending API Quota
 
-Run the built-in zero-data stress test and validate any input/checklist pair with `--dry-run`:
+Run the built-in zero-data stress test, offline calibration integrity check, and `--dry-run` provenance preview:
 
 ```bash
 python3 cli/test_evaluator_stress.py
+python3 cli/verify_calibration.py --mode offline
 
 python3 cli/decisions_audit.py \
   --input samples/uc1_manuscript_draft.md \
@@ -102,7 +118,11 @@ python3 cli/decisions_audit.py \
   [--confidence-threshold 0.85] \
   [--resolution low|medium|high] \
   [--model gemini-decision-1] \
-  [--dry-run]
+  [--omit-prompt-contract] \
+  [--omit-raw-responses] \
+  [--redact-paths] \
+  [--dry-run] \
+  [--version]
 ```
 
 ### CLI Options
@@ -111,12 +131,16 @@ python3 cli/decisions_audit.py \
 | --- | :---: | --- | --- |
 | `--input` | Yes | — | Path to the local `.md`, `.txt`, `.pdf`, `.png`, `.jpg`, `.jpeg`, or `.webp` artifact to evaluate. |
 | `--checklist` | Yes | — | Path to a unified Mode A or Mode B checklist file (`.json`, `.yaml`, or `.yml`). |
-| `--output` | No | `None` | Optional path to write the full structured JSON report (metadata, latency, token counts, cost, raw normalized answers, and deterministic verdicts). |
+| `--output` | No | `None` | Optional path to write the full structured JSON report (provenance, prompt/policy contracts, metrics, normalized answers, and deterministic verdicts). |
 | `--format` | No | `table` | Console output format: `table` (ASCII summary), `markdown` (report-ready Markdown table), or `json` (machine-readable stdout). |
 | `--confidence-threshold` | No | Checklist default (`0.85`) | Overrides the calibrated confidence gate. Signals below this threshold are routed to `NEEDS_REVIEW`. |
 | `--resolution` | No | `high` | Image ingestion resolution (`low`, `medium`, or `high`) for `.png` / `.jpg` / `.webp` inputs. Use `high` for ads, slides, and small disclaimer text. |
 | `--model` | No | `gemini-decision-1` | Gemini Decisions API model identifier. |
-| `--dry-run` | No | `False` | Validates the input file and checklist schema offline and prints payload statistics without making any network call. |
+| `--omit-prompt-contract` | No | `False` | Sets `prompt_contract` to `null` in JSON output to reduce log size on 1,000-criterion checklists while preserving `provenance.prompt_contract_sha256` and `policy_contract`. |
+| `--omit-raw-responses` | No | `False` | Sets `raw_responses` to `[]` in JSON output for compact CI/CD logging while preserving all provenance digests and verdicts. |
+| `--redact-paths` | No | `False` | Replaces `input.file_path` and `checklist_path` in reports with basenames only (preventing local filesystem path leakage while preserving SHA-256 identity). |
+| `--dry-run` | No | `False` | Validates the input file and checklist schema offline and prints pre-computed provenance digests and payload statistics without making any network call. |
+| `--version` | No | — | Prints the CLI version (`1.1.0`) and exits. |
 
 ---
 
@@ -185,6 +209,7 @@ Both Mode A (`audit`) and Mode B (`weighted_scoring`) share one declarative sche
 ```json
 {
   "name": "Custom Pre-Publication Audit",
+  "version": "1.0.0",
   "mode": "audit",
   "confidence_threshold": 0.85,
   "criteria": [
@@ -243,6 +268,7 @@ Both Mode A (`audit`) and Mode B (`weighted_scoring`) share one declarative sche
 ```json
 {
   "name": "Grant Screening Rubric",
+  "version": "1.0.0",
   "mode": "weighted_scoring",
   "confidence_threshold": 0.85,
   "cutoff_score": 70.0,
@@ -300,21 +326,118 @@ Both Mode A (`audit`) and Mode B (`weighted_scoring`) share one declarative sche
 
 ## Using as a Python Library
 
-You can import `DecisionsClient` and the offline deterministic evaluator directly in your own Python pipelines:
+You can import `DecisionsClient`, the offline deterministic evaluator, and the provenance/contract builders directly in your own Python pipelines:
 
 ```python
-from cli.client import DecisionsClient, build_input_from_file
-from cli.evaluator import load_checklist, build_api_questions, evaluate_checklist
+from cli import (
+    DecisionsClient,
+    __version__,
+    build_api_questions,
+    build_policy_contract,
+    build_prompt_contract,
+    build_provenance,
+    evaluate_checklist,
+    load_checklist,
+    load_input_as_decisions_payload,
+)
 
 checklist = load_checklist("samples/uc2_checklist.json")
-shared_input, input_meta = build_input_from_file("samples/uc2_vendor_contract.pdf")
+shared_input, input_meta = load_input_as_decisions_payload(
+    "samples/uc2_vendor_contract.pdf",
+    preamble=checklist.get("input_preamble"),
+)
 questions = build_api_questions(checklist)
 
 client = DecisionsClient(model="gemini-decision-1")
 api_result = client.evaluate(shared_input=shared_input, questions=questions)
 
-report = evaluate_checklist(checklist, api_result["answers"])
-print(report["overall_verdict"], report["summary"])
+evaluation = evaluate_checklist(checklist, api_result["answers"])
+prompt_contract = build_prompt_contract(
+    checklist=checklist,
+    questions=questions,
+    model=client.model,
+    resolution=input_meta["resolution"],
+)
+policy_contract = build_policy_contract(
+    checklist=checklist,
+    confidence_threshold_effective=evaluation["confidence_threshold"],
+)
+provenance = build_provenance(
+    cli_version=__version__,
+    model=client.model,
+    endpoint=client.endpoint,
+    checklist=checklist,
+    prompt_contract=prompt_contract,
+    policy_contract=policy_contract,
+    input_meta=input_meta,
+    confidence_threshold_effective=evaluation["confidence_threshold"],
+)
+print(evaluation["overall_verdict"], provenance["combined_contract_sha256"][:12])
+```
+
+---
+
+## Policy Versioning, Cryptographic Provenance & Calibration Suite (v1.1.0)
+
+Every `v1.1.0` run stamps a self-contained, reproducible audit trail onto the JSON report without altering the `POST /v1beta/decisions` wire payload, token count, or evaluator math (**100% backward compatible with `v1.0.0`**):
+
+- **Checklist Policy Versioning**: Checklists accept an optional `"version"` string (all bundled checklists declare `"version": "1.0.0"`). `validate_checklist()` also enforces strict `"yes"`/`"no"` strings on `noul` `expected` fields and string keys on `choice` criteria to prevent YAML 1.1 boolean-coercion bugs.
+- **Separated `prompt_contract` vs. `policy_contract`**:
+  - `prompt_contract` records strictly what the model sees (`model`, normalized `input_preamble`, effective image `resolution`, and `questions`).
+  - `policy_contract` records strictly what the offline deterministic evaluator executes (`mode`, effective `confidence_threshold`, Mode B cutoffs/margins, and per-criterion policy parameters).
+  - Independent canonical SHA-256 digests (`input_sha256`, `checklist_sha256`, `prompt_contract_sha256`, `policy_contract_sha256`, and `combined_contract_sha256`) allow auditors to distinguish document edits, prompt changes, threshold tuning, and upstream model drift immediately.
+
+### Running the v1.1.0 Governance & Calibration Samples
+
+```bash
+# 1. Offline integrity & authentic v1.0.0 replay check ($0.00, no API key required)
+python3 cli/verify_calibration.py --mode offline
+
+# 2. Live API calibration run across all 4 Mode A & Mode B known-PASS/FAIL fixtures
+python3 cli/verify_calibration.py --mode live --max-cost-usd 0.05
+
+# 3. Single-file v1.1.0 audit with redacted local paths
+python3 cli/decisions_audit.py \
+  --input calibration/fixtures/audit_known_fail.md \
+  --checklist calibration/checklists/cal_audit_v1.json \
+  --redact-paths \
+  --format table
+```
+
+### Live Calibration Suite Results (`gemini-decision-1`, `v1.1.0`)
+
+Executed live via `python3 cli/verify_calibration.py --mode live` against the 4 new `calibration/` golden fixtures (`0` output tokens, `4 / 4` expected verdicts matched):
+
+| Calibration Case | Fixture & Checklist (`v1.0.0`) | Mode | Criteria | Latency (ms) | Input Tokens | Output Tokens | Est. Cost | Expected / Live Verdict |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| **`cal_audit_pass`** | `audit_known_pass.md` × `cal_audit_v1.json` | Mode A | 6 | 447.4 | 1,026 | 0 | `$0.000103` | `PASS` / **`PASS`** |
+| **`cal_audit_fail`** | `audit_known_fail.md` × `cal_audit_v1.json` | Mode A | 6 | 472.0 | 740 | 0 | `$0.000074` | `FAIL` / **`FAIL`** (NDA + TODO caught) |
+| **`cal_weighted_pass`** | `weighted_known_pass.md` × `cal_weighted_v1.json` | Mode B | 6 | 417.9 | 1,006 | 0 | `$0.000101` | `PASS` / **`PASS`** (`97.47 / 100.0`) |
+| **`cal_weighted_ko_fail`** | `weighted_knockout_fail.md` × `cal_weighted_v1.json` | Mode B | 6 | 411.2 | 875 | 0 | `$0.000088` | `FAIL` / **`FAIL`** (`74.51 / 100.0`, KO gate) |
+| **Total (4 Cases)** | **2 Checklists + 4 Fixtures** | **A + B** | **24** | **1,748.5 (avg 437.1)** | **3,647** | **0** | **`$0.000365`** | **4 / 4 Verified** |
+
+Example `provenance` block recorded in `cal_audit_fail` (with `--redact-paths`):
+
+```json
+"provenance": {
+  "schema_version": "1.0.0",
+  "cli_version": "1.1.0",
+  "evaluated_at_utc": "2026-11-29T06:24:21Z",
+  "model": "gemini-decision-1",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/decisions",
+  "checklist_name": "Calibration Suite — Mode A Technical Note Audit",
+  "checklist_version": "1.0.0",
+  "confidence_threshold_effective": 0.85,
+  "confidence_threshold_override": null,
+  "input_sha256": "1bb0ea4cecf15fea394c3a2028b36402a569a786252666fe3a5c5298a50bac48",
+  "checklist_sha256": "b0ae3caf8d4221d4a56b9aa213d740020fb472460aadf15b897d83a4ab7d561f",
+  "prompt_contract_sha256": "818a4a42674217aac87ba5b245710eab5659e58480c19cecdef7d71965bb5ba2",
+  "policy_contract_sha256": "d6213e4bf8c8c03ea44d9206fad1beea824d45f8794e0bfe98f7dc9cbbe6d9dd",
+  "combined_contract_sha256": "4e2b16f87298ed4122c1d8b069ab143963e38e82a6b67068b9816af0fc3ea11d",
+  "prompt_contract_embedded": true,
+  "raw_responses_omitted": false,
+  "paths_redacted": true
+}
 ```
 
 ---
@@ -336,6 +459,7 @@ All metrics below were recorded from live API executions across all 5 sample wor
 
 ## Version History
 
+- **v1.1.0** — Added checklist policy versioning (`version`), pure-stdlib cryptographic provenance (`cli/governance.py`), cleanly separated `prompt_contract` and `policy_contract` snapshots with RFC 8785-inspired canonical SHA-256 digests (`input_sha256`, `checklist_sha256`, `prompt_contract_sha256`, `policy_contract_sha256`, `combined_contract_sha256`), hardened YAML 1.1 checklist validation, privacy/scale CLI flags (`--omit-prompt-contract`, `--omit-raw-responses`, `--redact-paths`, `--version`), and a decoupled Mode A + Mode B calibration suite (`calibration/` + `cli/verify_calibration.py`). Fully backward compatible with `v1.0.0` (zero wire-payload, token, or evaluator math changes).
 - **v1.0.0** — Initial release of the Zero-Output Multimodal Auditing (ZOMA) Python CLI (`cli/client.py`, `cli/evaluator.py`, `cli/decisions_audit.py`), deterministic Stage-3 stress test suite (`cli/test_evaluator_stress.py`), unified Mode A (`audit`) and Mode B (`weighted_scoring`) checklist schema, five reproducible multimodal sample workloads (`samples/`), and live benchmark outputs (`results/`).
 
 ---

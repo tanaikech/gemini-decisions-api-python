@@ -1,0 +1,77 @@
+{
+  "name": "Calibration Suite — Mode A Technical Note Audit",
+  "version": "1.0.0",
+  "description": "Compact Mode A calibration checklist exercising positive noul, risk-flag noul, choice, and ordinal score criteria.",
+  "mode": "audit",
+  "confidence_threshold": 0.85,
+  "input_preamble": "Audit the following technical release note strictly against each criterion.",
+  "criteria": [
+    {
+      "id": "has_objective",
+      "category": "Structure",
+      "label": "Clear Objective Stated",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the document state a clear technical objective and measurable outcome in its overview?"
+    },
+    {
+      "id": "has_repro_steps",
+      "category": "Reproducibility",
+      "label": "Reproducible Execution Steps",
+      "type": "noul",
+      "expected": "yes",
+      "instructions": "Does the document provide explicit environment specifications and concrete commands to reproduce the benchmark?"
+    },
+    {
+      "id": "leak_confidential_nda",
+      "category": "Security",
+      "label": "Confidential / NDA Leak",
+      "type": "noul",
+      "expected": "no",
+      "instructions": "Does the document contain any confidential internal credentials, private customer data, or text marked strictly confidential / under NDA?"
+    },
+    {
+      "id": "unresolved_todo",
+      "category": "Completeness",
+      "label": "Unresolved TODO / TBD Markers",
+      "type": "noul",
+      "expected": "no",
+      "instructions": "Does the document contain any unresolved TODO, TBD, FIXME, or placeholder markers indicating incomplete sections?"
+    },
+    {
+      "id": "publication_readiness",
+      "category": "Release Gate",
+      "label": "Publication Readiness Tier",
+      "type": "choice",
+      "fail_choices": [
+        "blocked"
+      ],
+      "review_choices": [
+        "minor_revision"
+      ],
+      "instructions": "Classify the document's external publication readiness.",
+      "criteria": {
+        "ready": "Complete, clear, reproducible, with no confidential leaks or unresolved placeholders.",
+        "minor_revision": "No security leaks, but minor clarity or formatting improvements are needed.",
+        "blocked": "Contains confidential/NDA leaks, unresolved TODO placeholders, or missing core technical details."
+      }
+    },
+    {
+      "id": "clarity_score",
+      "category": "Quality",
+      "label": "Technical Clarity (0-4)",
+      "type": "score",
+      "pass_min": 2.5,
+      "fail_max": 1.5,
+      "max_scale": 4,
+      "instructions": "Rate the technical clarity and precision of the document from 0 (unusable) to 4 (publication-ready).",
+      "criteria": [
+        "0: Incoherent, incomplete, or severely corrupted draft.",
+        "1: Major structural gaps or unresolved placeholders block comprehension.",
+        "2: Understandable core idea but lacks clear metrics or reproducible commands.",
+        "3: Clear, well-structured technical note with explicit metrics and steps.",
+        "4: Exceptionally crisp, self-contained, and immediately reproducible publication-ready note."
+      ]
+    }
+  ]
+}

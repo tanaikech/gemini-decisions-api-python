@@ -3,16 +3,17 @@
 using the Gemini Decisions API (gemini-decision-1).
 
 Example:
-    python3 temp/article2/cli/decisions_audit.py \
-        --input temp/article2/samples/uc1_manuscript_draft.md \
-        --checklist temp/article2/samples/uc1_checklist.json \
-        --output temp/article2/results/uc1_result.json
+    python3 cli/decisions_audit.py \
+        --input samples/uc1_manuscript_draft.md \
+        --checklist samples/uc1_checklist.json \
+        --output results/uc1_result.json
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -20,11 +21,25 @@ from typing import Any, Dict, List, Optional
 # Support both direct script invocation and `python -m cli.decisions_audit`
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from cli.client import DEFAULT_MODEL, DecisionsClient, load_input_as_decisions_payload
+    from cli import __version__
+    from cli.client import (
+        DECISIONS_ENDPOINT,
+        DEFAULT_MODEL,
+        DecisionsClient,
+        load_input_as_decisions_payload,
+    )
     from cli.evaluator import build_api_questions, evaluate_checklist, load_checklist
+    from cli.governance import build_policy_contract, build_prompt_contract, build_provenance
 else:
-    from .client import DEFAULT_MODEL, DecisionsClient, load_input_as_decisions_payload
+    from . import __version__
+    from .client import (
+        DECISIONS_ENDPOINT,
+        DEFAULT_MODEL,
+        DecisionsClient,
+        load_input_as_decisions_payload,
+    )
     from .evaluator import build_api_questions, evaluate_checklist, load_checklist
+    from .governance import build_policy_contract, build_prompt_contract, build_provenance
 
 
 def _truncate(text: str, width: int) -> str:
@@ -33,17 +48,29 @@ def _truncate(text: str, width: int) -> str:
     return text[: max(1, width - 3)] + "..."
 
 
+def _short_hash(value: Optional[str]) -> str:
+    if isinstance(value, str) and value:
+        return value[:12]
+    return "N/A"
+
+
 def format_table(report: Dict[str, Any]) -> str:
     """Formats an evaluation report as a crisp terminal table."""
     ev = report["evaluation"]
     metrics = report["metrics"]
     inp = report["input"]
+    prov = report.get("provenance")
     mode = ev["mode"]
 
     lines: List[str] = []
     sep = "=" * 96
     lines.append(sep)
-    lines.append(f"Checklist : {ev['checklist_name']}  [mode={mode}]")
+    if isinstance(prov, dict):
+        ver = prov.get("checklist_version")
+        ver_str = f"v{ver}" if ver else "unversioned"
+        lines.append(f"Checklist : {ev['checklist_name']} ({ver_str})  [mode={mode}]")
+    else:
+        lines.append(f"Checklist : {ev['checklist_name']}  [mode={mode}]")
     lines.append(
         f"Input     : {inp['file_name']} ({inp['mime_type']}, {inp['file_size_bytes']:,} bytes)"
     )
@@ -62,6 +89,13 @@ def format_table(report: Dict[str, Any]) -> str:
         f"batches={metrics['batches']} | latency={metrics['api_latency_ms']:.1f} ms | "
         f"in_tokens={tok_str} | out_tokens=0 | est_cost={cost_str}"
     )
+    if isinstance(prov, dict):
+        lines.append(
+            f"Provenance: in={_short_hash(prov.get('input_sha256'))} | "
+            f"cl={_short_hash(prov.get('checklist_sha256'))} | "
+            f"prompt={_short_hash(prov.get('prompt_contract_sha256'))} | "
+            f"policy={_short_hash(prov.get('policy_contract_sha256'))}"
+        )
     lines.append(sep)
 
     if mode == "audit":
@@ -122,10 +156,17 @@ def format_markdown(report: Dict[str, Any]) -> str:
     ev = report["evaluation"]
     metrics = report["metrics"]
     inp = report["input"]
+    prov = report.get("provenance")
     mode = ev["mode"]
 
+    heading = f"## {ev['checklist_name']}"
+    if isinstance(prov, dict):
+        ver = prov.get("checklist_version")
+        ver_str = f"v{ver}" if ver else "unversioned"
+        heading = f"## {ev['checklist_name']} (`{ver_str}`)"
+
     lines: List[str] = [
-        f"## {ev['checklist_name']}",
+        heading,
         "",
         f"- **Input**: `{inp['file_name']}` (`{inp['mime_type']}`, {inp['file_size_bytes']:,} bytes)",
         f"- **Mode**: `{mode}` | **Overall Verdict**: **{ev['overall_verdict']}**",
@@ -137,8 +178,15 @@ def format_markdown(report: Dict[str, Any]) -> str:
             if metrics.get("estimated_cost_usd") is not None
             else f"- **API**: `{metrics['model']}` | Criteria: `{metrics['num_criteria']}`"
         ),
-        "",
     ]
+    if isinstance(prov, dict):
+        lines.append(
+            f"- **Provenance**: `in={_short_hash(prov.get('input_sha256'))}` | "
+            f"`cl={_short_hash(prov.get('checklist_sha256'))}` | "
+            f"`prompt={_short_hash(prov.get('prompt_contract_sha256'))}` | "
+            f"`policy={_short_hash(prov.get('policy_contract_sha256'))}`"
+        )
+    lines.append("")
 
     if mode == "audit":
         lines.append("| ID | Category | Type | Signal | Confidence | Verdict |")
@@ -209,6 +257,26 @@ def build_arg_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Validate input and checklist and print payload summary without calling the API.",
     )
+    parser.add_argument(
+        "--omit-prompt-contract",
+        action="store_true",
+        help="Set top-level prompt_contract to null in report output while preserving all SHA-256 digests.",
+    )
+    parser.add_argument(
+        "--omit-raw-responses",
+        action="store_true",
+        help="Omit raw API response payloads from the saved/printed JSON report.",
+    )
+    parser.add_argument(
+        "--redact-paths",
+        action="store_true",
+        help="Replace local input and checklist file paths with basenames in report output.",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
+    )
     return parser
 
 
@@ -225,20 +293,69 @@ def main(argv: Optional[List[str]] = None) -> int:
         resolution=args.resolution,
     )
 
+    confidence_threshold_effective = (
+        float(args.confidence_threshold)
+        if args.confidence_threshold is not None
+        else float(checklist.get("confidence_threshold", 0.85))
+    )
+    if (
+        not math.isfinite(confidence_threshold_effective)
+        or confidence_threshold_effective < 0.5
+        or confidence_threshold_effective > 1.0
+    ):
+        raise ValueError(
+            f"confidence_threshold must be finite and within [0.5, 1.0], got {confidence_threshold_effective}"
+        )
+
+    prompt_contract = build_prompt_contract(
+        checklist=checklist,
+        questions=questions,
+        model=args.model,
+        resolution=input_meta.get("resolution"),
+    )
+    policy_contract = build_policy_contract(
+        checklist=checklist,
+        confidence_threshold_effective=confidence_threshold_effective,
+    )
+    provenance = build_provenance(
+        cli_version=__version__,
+        model=args.model,
+        endpoint=DECISIONS_ENDPOINT,
+        checklist=checklist,
+        prompt_contract=prompt_contract,
+        policy_contract=policy_contract,
+        input_meta=input_meta,
+        confidence_threshold_effective=confidence_threshold_effective,
+        confidence_threshold_override=args.confidence_threshold,
+        prompt_contract_embedded=not args.omit_prompt_contract,
+        raw_responses_omitted=args.omit_raw_responses,
+        paths_redacted=args.redact_paths,
+    )
+
+    reported_input_meta = dict(input_meta)
+    reported_checklist_path = str(args.checklist)
+    if args.redact_paths:
+        reported_input_meta["file_path"] = Path(input_meta["file_path"]).name
+        reported_checklist_path = Path(args.checklist).name
+
     if args.dry_run:
         summary = {
             "dry_run": True,
             "checklist_name": checklist.get("name"),
+            "checklist_version": checklist.get("version"),
             "mode": checklist.get("mode"),
             "num_criteria": len(questions),
             "question_types": {
                 t: sum(1 for q in questions.values() if q["type"] == t)
                 for t in ("noul", "choice", "score")
             },
-            "input": input_meta,
+            "input": reported_input_meta,
             "model": args.model,
+            "provenance": provenance,
+            "prompt_contract": None if args.omit_prompt_contract else prompt_contract,
+            "policy_contract": policy_contract,
         }
-        print(json.dumps(summary, indent=2))
+        print(json.dumps(summary, indent=2, ensure_ascii=False))
         return 0
 
     client = DecisionsClient(model=args.model)
@@ -250,11 +367,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
 
     report = {
-        "input": input_meta,
-        "checklist_path": str(args.checklist),
+        "input": reported_input_meta,
+        "checklist_path": reported_checklist_path,
+        "provenance": provenance,
+        "prompt_contract": None if args.omit_prompt_contract else prompt_contract,
+        "policy_contract": policy_contract,
         "metrics": api_result["metrics"],
         "evaluation": evaluation,
-        "raw_responses": api_result["raw_responses"],
+        "raw_responses": [] if args.omit_raw_responses else api_result["raw_responses"],
     }
 
     if args.output:
